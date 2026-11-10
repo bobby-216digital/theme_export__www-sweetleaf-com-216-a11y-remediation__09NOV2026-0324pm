@@ -1,0 +1,232 @@
+{% comment %}
+  BLOG FILTER BAR — Broadcast 8.0 Compatible
+  Features:
+  - Dropdown of tags (auto or manual)
+  - Search input
+  - Adjustable padding + width
+  - Styled to match round-pill UI shown in screenshot
+{% endcomment %}
+
+<section id="blog-filter-{{ section.id }}" class="blog-filter"
+  style="
+    --filter-padding-top: {{ section.settings.padding_top }}px;
+    --filter-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --filter-max-width: {{ section.settings.max_width }}px;
+  "
+>
+  <div class="blog-filter__inner">
+
+    <!-- TAG DROPDOWN -->
+    <div class="blog-filter__dropdown">
+      <form method="get" action="">
+        <select name="tag" class="blog-filter__select" onchange="this.form.submit()">
+          <option value="all">Filter by</option>
+
+          {% assign tags_to_show = section.settings.tags | split: ',' %}
+          {% if section.settings.use_all_tags %}
+            {% assign tags_to_show = blog.tags %}
+          {% endif %}
+
+          {% for tag in tags_to_show %}
+            {% assign trimmed_tag = tag | strip %}
+            <option value="{{ trimmed_tag | handleize }}"
+              {% if current_tags contains trimmed_tag %}selected{% endif %}
+            >
+              {{ trimmed_tag }}
+            </option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+
+    <!-- SEARCH FORM -->
+    <form action="{{ routes.search_url }}" method="get" class="blog-filter__search">
+      <input type="hidden" name="type" value="article">
+      <div class="blog-filter__search-wrapper">
+        <input
+          type="search"
+          name="q"
+          placeholder="Search recipes"
+          class="blog-filter__input"
+          value="{{ search.terms }}"
+        >
+      </div>
+      <button type="submit" class="blog-filter__button">Search</button>
+    </form>
+
+  </div>
+</section>
+
+<style>
+  #blog-filter-{{ section.id }} {
+    padding-top: var(--filter-padding-top);
+    padding-bottom: var(--filter-padding-bottom);
+  }
+
+  #blog-filter-{{ section.id }} .blog-filter__inner {
+    max-width: var(--filter-max-width);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* Dropdown styling */
+  .blog-filter__select {
+    border: 1px solid #355F39;
+    color: #355F39;
+    border-radius: 999px;
+    padding: 0.65rem 1rem;
+    background: transparent;
+    font-size: 16px;
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg fill="none" stroke="%23000" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 16px;
+    padding-right: 2.5rem;
+  }
+
+  /* Search Input */
+  .blog-filter__search {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-grow: 1;
+  }
+
+  .blog-filter__search-wrapper {
+    flex-grow: 1;
+    position: relative;
+  }
+
+  .blog-filter__search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    opacity: 0.5;
+  }
+
+  .blog-filter__input {
+    width: 100%;
+    padding: 0.65rem 1rem 0.65rem 2.5rem;
+    border: 1px solid #355F39;
+    border-radius: 999px;
+    font-size: 16px;
+  }
+
+  /* Button */
+  .blog-filter__button {
+    background: #355F39;
+    color: #F6F0D8;
+    padding: 0.65rem 1.4rem;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    transition: opacity 0.2s ease;
+  }
+  .blog-filter__button:hover {
+    opacity: 0.85;
+  }
+
+  /* --- MOBILE RESPONSIVE STACKING --- */
+@media screen and (max-width: 749px) {
+  #blog-filter-{{ section.id }} .blog-filter__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Dropdown full width */
+  #blog-filter-{{ section.id }} .blog-filter__dropdown,
+  #blog-filter-{{ section.id }} .blog-filter__select {
+    width: 100%;
+  }
+
+  /* Search bar full width */
+  #blog-filter-{{ section.id }} .blog-filter__search {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #blog-filter-{{ section.id }} .blog-filter__search-wrapper {
+    width: 100%;
+  }
+
+  /* Search button full width for mobile */
+  #blog-filter-{{ section.id }} .blog-filter__button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  /* Reduce space between search input + button */
+  #blog-filter-{{ section.id }} .blog-filter__search {
+    gap: 0.25rem; /* was 1rem — now tighter */
+  }
+}
+
+
+</style>
+
+{% schema %}
+{
+  "name": "Blog Filter Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "use_all_tags",
+      "label": "Automatically include all blog tags",
+      "default": true
+    },
+    {
+  "type": "text",
+  "id": "tags",
+  "label": "Manual tags (comma separated)",
+  "default": "tag1, tag2",
+  "info": "Only used if automatic tags is OFF"
+},
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Container max width",
+      "default": 1200,
+      "min": 600,
+      "max": 1800,
+      "step": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": 40,
+      "min": 0,
+      "max": 120,
+      "step": 4
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": 40,
+      "min": 0,
+      "max": 120,
+      "step": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog Filter Bar"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,2319 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<style>
+/* === Conversion Calculator – Clean Modern Redesign === */
+
+#conversion--calculator {
+  max-width: 1100px;
+  margin: 0 auto;
+  font-family: "mr-eaves-xl-sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #355f39;
+}
+
+#conversion--calculator table tbody td:first-child,
+#conversion--calculator table thead th:first-child {
+  width: 300px; /* adjust as needed; 220–260px is the sweet spot */
+}
+
+/* ----------------------------- */
+/* SECTION HEADINGS              */
+/* ----------------------------- */
+
+#conversion--calculator .section-header h2 {
+  font-weight: 800;
+  font-size: clamp(1.7rem, 1.2rem + 1vw, 2.2rem);
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+#conversion--calculator .pro--tip {
+  font-size: 1rem !important;
+  text-align: center !important;
+  max-width: 100%;
+  margin-bottom: 1.5rem;
+  color: #355f39;
+  opacity: 0.9;
+}
+
+/* ----------------------------- */
+/* TOP INPUT ROW                 */
+/* ----------------------------- */
+
+#conversion--calculator .input-group {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 1rem;
+  border-radius: 20px;
+}
+
+#conversion--calculator .amount-input {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#conversion--calculator .amount-input input {
+  width: 120px;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  color: #355f39;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  text-align: center;
+  font-size: 0.85rem !important; /* smaller so values don't clip */
+}
+
+#conversion--calculator .amount-input label {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ----------------------------- */
+/* TABLE WRAPPER                 */
+/* ----------------------------- */
+
+#conversion--calculator .sugar-amount-body {
+  margin-top: 2rem;
+  overflow-x: auto;
+  border-radius: 18px;
+}
+
+/* ----------------------------- */
+/* TABLE (NO GRID LINES)         */
+/* ----------------------------- */
+
+#conversion--calculator table {
+  table-layout: auto; /* ensures browser redistributes width naturally */
+}
+
+#conversion--calculator table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+/* Column headers */
+#conversion--calculator thead th {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #355f39;
+  text-align: center;
+  background: rgba(255,255,255,0.35);
+}
+
+/* Remove ALL borders */
+#conversion--calculator th,
+#conversion--calculator td {
+  border: none !important;
+}
+
+/* Shorter rows overall */
+#conversion--calculator thead th,
+#conversion--calculator tbody td {
+  padding: 0.5rem 0.75rem;
+}
+
+/* Soft alternating rows */
+#conversion--calculator tbody tr:nth-child(odd) {
+  background-color: rgba(255,255,255,0.22);
+}
+#conversion--calculator tbody tr:nth-child(even) {
+  background-color: rgba(255,255,255,0.34);
+}
+
+/* Center all cells */
+#conversion--calculator tbody td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* ----------------------------- */
+/* PRODUCT CELL (image + name)   */
+/* ----------------------------- */
+
+#conversion--calculator .collections-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;  /* centers the image+text group in the cell */
+  gap: 1rem;
+  text-align: left;
+}
+
+#conversion--calculator .collections-info .product-image img {
+  max-width: 70px;          /* bigger image */
+  height: auto;
+  display: block;
+}
+
+#conversion--calculator .collections-info h6 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.2;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: flex;
+  text-overflow: ellipsis;
+  max-width: 200px; /* ensures name stays inside the first column */
+}
+
+/* ----------------------------- */
+/* TABLE INPUTS (RESULTS)        */
+/* ----------------------------- */
+
+#conversion--calculator td input[type="text"] {
+  width: 90px;
+  padding: 0.45rem 0.5rem;
+  border-radius: 999px;
+  color: #355f39;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  font-size: 0.85rem !important; /* match top inputs */
+  text-align: center;
+}
+
+#conversion--calculator td input[type="text"]:focus {
+  outline: none;
+  border-color: #355f39;
+  box-shadow: 0 0 0 1px #355f39;
+}
+
+/* Center the dash placeholders */
+#conversion--calculator .minus-line {
+  margin: 0 auto;
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: rgba(0,0,0,0.4);
+}
+
+/* ----------------------------- */
+/* DOWNLOAD LINK                 */
+/* ----------------------------- */
+
+#conversion--calculator .download--pdf {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+#conversion--calculator .download--pdf a {
+  display: inline-block;
+  padding: 0.65rem 1.9rem;
+  border-radius: 999px;          /* pill shape */
+  border: 1px solid #355f39;
+  background: #355f39;
+  color: #f6f0d8;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#conversion--calculator .download--pdf a:hover {
+  background: #355f39;
+  color: #f8fff7;
+}
+
+/* ----------------------------- */
+/* RESPONSIVE TUNING             */
+/* ----------------------------- */
+
+@media (max-width: 749px) {
+#conversion--calculator {
+padding-left: 1rem !important;
+padding-right: 1rem !important;
+}
+  /* Expand the border container full width */
+  #conversion--calculator .sugar-amount-header {
+    width: 100%;
+  }
+
+  /* Stack inputs instead of keeping them in a row */
+  #conversion--calculator .input-group {
+    flex-direction: column;      /* STACKED */
+    align-items: center;         /* center each field nicely */
+    gap: 1rem;
+    width: 100%;
+    padding: 1.25rem 1rem;
+    box-sizing: border-box;
+  }
+
+  /* Each field gets full width but doesn't stretch awkwardly */
+  #conversion--calculator .amount-input {
+    width: 100%;
+    max-width: 260px;            /* perfect pill size on mobile */
+    text-align: center;
+  }
+
+  /* Inputs themselves expand comfortably */
+  #conversion--calculator .amount-input input {
+    width: 100%;
+    max-width: 260px;
+  }
+
+}
+
+@media (max-width: 749px) {
+  /* Left-align product cells on mobile */
+  #conversion--calculator .collections-info {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+/* --- Keep calculator table as a real table on mobile --- */
+@media (max-width: 749px) {
+  /* allow sideways scroll */
+  #conversion--calculator .sugar-amount-body {
+    overflow-x: auto;
+  }
+
+  /* make sure the table is wide enough to scroll */
+  #conversion--calculator table {
+    min-width: 900px; /* tweak as needed */
+    table-layout: auto;
+    display: table !important;
+  }
+
+  #conversion--calculator thead {
+    display: table-header-group !important;
+  }
+
+  #conversion--calculator tbody {
+    display: table-row-group !important;
+  }
+
+  #conversion--calculator tr {
+    display: table-row !important;
+  }
+
+  #conversion--calculator th,
+  #conversion--calculator td {
+    display: table-cell !important;
+    white-space: nowrap; /* keep each cell in one line; scrolling handles overflow */
+  }
+}
+
+</style>
+
+
+<div class="conversion-calculator">
+<div class="page-width page-width--wide section-{{ section.id }}-padding" id="conversion--calculator">
+    <div class="section-text-wrap">
+        <div class="section-header"><h2>I want to replace:</h2></div>
+        <p class="pro--tip">Pro tip: Be sure to start decimals with a 0. For example, for 1/4 of a cup enter 0.25, or for 1/2 of a cup enter 0.5.</p>
+        <div class="section-body">
+            <div class="sugar-amount">
+                <form id="stevia-calculator" name="conv">
+                    <div class="sugar-amount-section">
+                        <div class="sugar-amount-header">
+                            <div class="input-group">
+                                <div class="amount-input">
+                                    <input onkeyUp="checnum(this);sugarConvCups();" id="sugarCups" name="sugarCups" aria-label="cups of Sugar" type="text" value="00.00">
+                                    <label for="cups">cups</label>
+                                </div>
+                                <div class="amount-input">
+                                    <input onkeyUp="checnum(this);sugarConvTbsp();" id="sugarTbsp" name="sugarTbsp" aria-label="tbsp of Sugar" type="text" value="00.00">
+                                    <label for="Tbsp">tbsp</label>
+                                </div>
+                                <div class="amount-input">
+                                    <input onkeyUp="checnum(this);sugarConvTsp();" id="sugarTsp" name="sugarTsp" aria-label="tsp of Sugar" type="text" value="00.00">
+                                    <label for="tsp">tsp</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="section-header"><h2>with:</h2></div>
+                        <div class="sugar-amount-body">
+                          <table class="" cellpadding="0" cellspacing="0">
+                            <thead>
+                              <tr>
+                                <th></th>
+                                <th>cups</th>
+                                <th>tbsp</th>
+                                <th>tsp</th>
+                                <th>packets</th>
+                                <th>liquid drops</th>
+                                <th>liquid tsp</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>                   
+                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calc-1.png"></div><h6>Stevia Powder</h6></div></td>
+                                <td><input onkeyUp="checnum(this);steviaConvCups();" id="steviaCups" name="steviaCups" aria-label="cups of Stevia Powder" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);steviaConvTbsp();" id="steviaTbsp" name="steviaTbsp" aria-label="tbsp of Stevia Powder" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);steviaConvTsp();" id="steviaTsp" name="steviaTsp" aria-label="tsp of Stevia Powder" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);steviaConvPackets();" id="steviaPackets" name="steviaPackets" aria-label="pkt of Stevia Powder" type="text" value="00.00"></td>
+                                <td><span class="minus-line"></span></td>                    
+                                <td><span class="minus-line"></span></td>
+                              </tr>               	  
+                              <tr>
+                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calc-2.png"></div><h6>Stevia Extract Powder</h6></div></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><input onkeyUp="checnum(this);steviaConvExtractTsp();" id="steviaExtractTsp" name="steviaExtractTsp" aria-label="tsp of Stevia Extract Powder" type="text" value="00.00"></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                              </tr>
+                              <tr>
+                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calc-3.png"></div><h6>Stevia Liquid Dropper</h6></div></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><input onkeyUp="checnum(this);steviaConvDrops();" id="steviaDrops" name="steviaDrops" aria-label="drops of Liquid Stevia" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);steviaConvLiquidTsp();" id="steviaLiquidTsp" name="steviaLiquidTsp" aria-label="tsp of Liquid Stevia" type="text" value="00.00"></td>
+                              </tr>
+                              <tr>
+                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calc-4.png"></div><h6>Monk Fruit Powder</h6></div></td>
+                                <td><input onkeyUp="checnum(this);orangicpowderConvCups();" id="orangicpowderCups" name="orangicpowderCups" aria-label="cups of Organic Monk Fruit Powder" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);orangicpowderConvTbsp();" id="orangicpowderTbsp" name="orangicpowderTbsp" aria-label="tbsp of Organic Monk Fruit Powder" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);orangicpowderConvTsp();" id="orangicpowderTsp" name="orangicpowderTsp" aria-label="tsp of Organic Monk Fruit Powder" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);orangicpowderConvPkt();" id="orangicpowderPkt" name="orangicpowderPkt" aria-label="packets of Organic Monk Fruit Powder" type="text" value="00.00"></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                              </tr>
+                              <tr>
+                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calc-5.png"></div><h6>Monk Fruit Liquid Squeezable</h6></div></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><input onkeyUp="checnum(this);orangicliquidConvDrops()" id="organicLiquidDrops" name="organicLiquidDrops" aria-label="drops of Organic Monk Fruit Liquid" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);orangicliquidConvTsp()" id="orangicliquidTsp" name="orangicliquidTsp" aria-label="tsp of Organic Monk Fruit Liquid" type="text" value="00.00"></td>
+                              </tr>
+                              <tr>
+                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calc-11.png"></div><h6>All-Purpose Sweeteners</h6></div></td>
+                                <td><input onkeyUp="checnum(this);btsConvCups();" id="btsCups" name="btsCups" aria-label="cups of Better Than Sugar!" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);btsConvTbsp();" id="btsTbsp" name="btsTbsp" aria-label="tbsp of Better Than Sugar!" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);btsConvTsp();" id="btsTsp" name="btsTsp" aria-label="tsp of Better Than Sugar!" type="text" value="00.00"></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                              </tr>
+                              <tr>
+                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calcc-12.png"></div><h6>Stevia Liquid Squeezable</h6></div></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><input onkeyUp="checnum(this);orangicliquidConvDrops()" id="organicLiquidDrops2" name="organicLiquidDrops2" aria-label="drops of Organic Monk Fruit Liquid" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);orangicliquidConvTsp()" id="orangicliquidTsp2" name="orangicliquidTsp2" aria-label="tsp of Organic Monk Fruit Liquid" type="text" value="00.00"></td>
+                              </tr>
+                            </tbody>
+                          </table>	
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="download--pdf"><a href="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/SweetLeaf_Conversion_Chart_Printable.pdf" target="_blank">Download the conversion chart</a></div>
+    </div>
+</div>
+</div>
+<script type="text/javascript">
+  function checnum(as) {
+    var dd = as.value;
+    if (isNaN(dd)) {
+        dd = dd.substring(0, (dd.length - 1));
+        as.value = dd;
+    }
+}
+
+function sugarConvCups(val) {
+    with(document.conv) {
+	    
+	    // Sugar to Stevia Conversion
+		steviaCups.value = (sugarCups.value * .125).toFixed(2);
+		steviaTbsp.value = (sugarCups.value * 2).toFixed(2);
+		steviaTsp.value = (sugarCups.value * 6).toFixed(2);
+		steviaPackets.value = (sugarCups.value * 6 * 4).toFixed(2);
+		steviaDrops.value = (sugarCups.value * 6 * 4 * 8).toFixed(0);
+		steviaLiquidTsp.value = (sugarCups.value * 6 * 4 * 8 / 96).toFixed(2);
+		//sugarLeafCups.value = (sugarCups.value / 3).toFixed(2);
+		//sugarLeafTbsp.value = (sugarCups.value / 3 * 16).toFixed(2);
+		//sugarLeafTsp.value = (sugarCups.value / 3 * 48).toFixed(2);
+		steviaExtractTsp.value = (sugarCups.value / 4).toFixed(2);
+		
+		// Basic Conversions
+		sugarTbsp.value = (sugarCups.value * 1 ).toFixed(2);
+		sugarTbsp.value = (sugarCups.value * 16).toFixed(2);
+		sugarTsp.value = (sugarCups.value * 48).toFixed(2);
+		
+		// Better Than Sugar User Conversions
+		btsCups.value = (sugarCups.value * 1).toFixed(2);
+		btsTbsp.value = (sugarCups.value * 16).toFixed(2);
+		btsTsp.value = (sugarCups.value * 48).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Powder User Conversions
+		orangicpowderCups.value = (sugarCups.value * 1).toFixed(2);
+		orangicpowderTbsp.value = (sugarCups.value * 16).toFixed(2);
+		orangicpowderTsp.value = (sugarCups.value * 48).toFixed(2);
+		orangicpowderPkt.value = (sugarCups.value * 48).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+		orangicliquidTsp.value = (sugarCups.value / 48).toFixed(2);
+        organicLiquidDrops.value = (sugarCups.value / 9.6).toFixed(2);
+
+        orangicliquidTsp2.value = (sugarCups.value / 48).toFixed(2);
+        organicLiquidDrops2.value = (sugarCups.value / 9.6).toFixed(2);
+    }
+}
+
+function sugarConvTbsp(val) {
+    with(document.conv) {
+	    
+	    // Sugar to Stevia Conversion
+		steviaCups.value = (sugarTbsp.value * .125 * .0625).toFixed(2);
+		steviaTbsp.value = (sugarTbsp.value * .125).toFixed(2);
+		steviaTsp.value = (sugarTbsp.value * .125 * 3).toFixed(2);
+		steviaPackets.value = (sugarTbsp.value * .125 * 3 * 4).toFixed(2);
+		steviaDrops.value = (sugarTbsp.value * .125 * 3 * 5 * 8).toFixed(0);
+		steviaLiquidTsp.value = (sugarTbsp.value * .125 * 3 * 4 * 8 / 96).toFixed(2);
+		//sugarLeafCups.value = (sugarTbsp.value / 16 / 3).toFixed(2);
+		//sugarLeafTbsp.value = (sugarTbsp.value / 3).toFixed(2);
+		//sugarLeafTsp.value = (sugarTbsp.value / 1).toFixed(2);
+		steviaExtractTsp.value = (sugarTbsp.value / 64).toFixed(2);
+		
+		// Basic Conversions
+		sugarCups.value = (sugarTbsp.value * .0625).toFixed(2);
+		sugarTsp.value = (sugarTbsp.value * 3).toFixed(2);
+		
+		// Better Than Sugar User Conversions
+		btsCups.value = (sugarTbsp.value * .0625).toFixed(2);
+		btsTbsp.value = (sugarTbsp.value * 1).toFixed(2);
+		btsTsp.value = (sugarTbsp.value * 3).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Powder User Conversions
+		orangicpowderCups.value = (sugarTbsp.value * .0625).toFixed(2);
+		orangicpowderTbsp.value = (sugarTbsp.value * 1).toFixed(2);
+		orangicpowderTsp.value = (sugarTbsp.value * 3).toFixed(2);
+		orangicpowderPkt.value = (sugarTbsp.value * 3).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (sugarTbsp.value * 3).toFixed(2);
+        organicLiquidDrops.value = (sugarTbsp.value * .6).toFixed(2);
+
+        orangicliquidTsp2.value = (sugarTbsp.value * 3).toFixed(2);
+        organicLiquidDrops2.value = (sugarTbsp.value * .6).toFixed(2);
+    }
+}
+
+function sugarConvTsp(val) {
+    with(document.conv) {
+	    
+	    // Sugar to Stevia Conversion
+	    steviaCups.value = (sugarTsp.value / 384).toFixed(2);
+	    steviaTbsp.value = (sugarTsp.value / 24).toFixed(2);
+		steviaTsp.value = (sugarTsp.value / 8).toFixed(2);
+		steviaPackets.value = ((sugarTsp.value / 8) * 4).toFixed(2);
+		steviaDrops.value = ((sugarTsp.value / 8) * 5 * 8).toFixed(0);
+		steviaLiquidTsp.value = ((sugarTsp.value / 8) * 4 * 8 / 96).toFixed(2);
+		//sugarLeafCups.value = (sugarTsp.value / 16 / 9).toFixed(2);
+		//sugarLeafTbsp.value = (sugarTsp.value / 9).toFixed(2);
+		//sugarLeafTsp.value = (sugarTsp.value / 3).toFixed(2);
+		steviaExtractTsp.value = (sugarTsp.value / 192).toFixed(2);
+		
+		// Basic Conversions
+		sugarCups.value = (sugarTsp.value / 48).toFixed(2);
+		sugarTbsp.value = (sugarTsp.value / 3).toFixed(2);
+		
+		// Better Than Sugar User Conversions
+		btsCups.value = (sugarTsp.value / 48).toFixed(2);
+		btsTbsp.value = (sugarTsp.value/3).toFixed(2);
+		btsTsp.value = (sugarTsp.value * 1).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Powder User Conversions
+		orangicpowderCups.value = (sugarTsp.value/48).toFixed(2);
+		orangicpowderTbsp.value = (sugarTsp.value/3).toFixed(2);
+		orangicpowderTsp.value = (sugarTsp.value * 1).toFixed(2);
+		orangicpowderPkt.value = (sugarTsp.value * 1).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (sugarTsp.value * 1).toFixed(2);
+        organicLiquidDrops.value = (sugarTsp.value/5).toFixed(2);
+
+        orangicliquidTsp2.value = (sugarTsp.value * 1).toFixed(2);
+        organicLiquidDrops2.value = (sugarTsp.value/5).toFixed(2);
+    }
+}
+
+function steviaConvCups(val) {
+    with(document.conv) {
+	    
+	    // Stevia to Sugar Conversion
+		sugarCups.value = (steviaCups.value * 8).toFixed(2);
+		sugarTbsp.value = (steviaCups.value * 128).toFixed(2);
+		sugarTsp.value = (steviaCups.value * 384).toFixed(2);
+		
+		// Basic Conversions
+		steviaTbsp.value = (steviaCups.value * 16).toFixed(2);
+		steviaTsp.value = (steviaCups.value * 48).toFixed(2);
+		steviaPackets.value = (steviaCups.value * 24 * 8).toFixed(2);
+		steviaDrops.value = (steviaCups.value * 24 * 8 * 8).toFixed(0);
+		steviaLiquidTsp.value = (steviaCups.value * 24 * 8 * 8 / 96).toFixed(2);
+		//sugarLeafCups.value = (steviaCups.value * 2.664).toFixed(2);
+		//sugarLeafTbsp.value = (steviaCups.value * 42.664).toFixed(2);
+		//sugarLeafTsp.value = (steviaCups.value * 128).toFixed(2);
+		steviaExtractTsp.value = (steviaCups.value * 2).toFixed(2);
+		
+		// Better Than Sugar User Conversions
+		btsCups.value = (steviaCups.value * 8).toFixed(2);
+		btsTbsp.value = (steviaCups.value * 128).toFixed(2);
+		btsTsp.value = (steviaCups.value * 384).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Powder User Conversions
+		orangicpowderCups.value = (steviaCups.value * 8).toFixed(2);
+		orangicpowderTbsp.value = (steviaCups.value * 128).toFixed(2);
+		orangicpowderTsp.value = (steviaCups.value * 384).toFixed(2);
+		orangicpowderPkt.value = (steviaCups.value * 384).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (steviaCups.value * 348).toFixed(2);
+        organicLiquidDrops.value = (steviaCups.value * 76.8).toFixed(2);
+
+        orangicliquidTsp2.value = (steviaCups.value * 348).toFixed(2);
+        organicLiquidDrops2.value = (steviaCups.value * 76.8).toFixed(2);
+    }
+}
+
+function steviaConvTbsp(val) {
+    with(document.conv) {
+	    
+	    // Stevia to Sugar Conversion
+		sugarCups.value = (steviaTbsp.value / 2).toFixed(2);
+		sugarTbsp.value = (steviaTbsp.value * 8).toFixed(2);
+		sugarTsp.value = (steviaTbsp.value * 24).toFixed(2);
+		
+		// Basic Conversions
+		steviaCups.value = (steviaTbsp.value / 16).toFixed(2);
+		steviaTsp.value = (steviaTbsp.value * 3).toFixed(2);
+		steviaPackets.value = (steviaTbsp.value * 3 * 4).toFixed(2);
+		steviaDrops.value = (steviaTbsp.value * 3 * 4 * 8).toFixed(0);
+		steviaLiquidTsp.value = (steviaTbsp.value * 3 * 4 * 8 / 96).toFixed(2);
+		//sugarLeafCups.value = (steviaTbsp.value * 0.1665).toFixed(2);
+		//sugarLeafTbsp.value = (steviaTbsp.value * 2.6665).toFixed(2);
+		//sugarLeafTsp.value = (steviaTbsp.value * 8).toFixed(2);
+		steviaExtractTsp.value = (steviaTbsp.value / 8).toFixed(2);
+		
+		// Better Than Sugar User Conversions
+		btsCups.value = (steviaTbsp.value / 2).toFixed(2);
+		btsTbsp.value = (steviaTbsp.value * 8).toFixed(2);
+		btsTsp.value = (steviaTbsp.value * 24).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Powder User Conversions
+		orangicpowderCups.value = (steviaTbsp.value / 2).toFixed(2);
+		orangicpowderTbsp.value = (steviaTbsp.value * 8).toFixed(2);
+		orangicpowderTsp.value = (steviaTbsp.value * 24).toFixed(2);
+		orangicpowderPkt.value = (steviaTbsp.value * 24).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (steviaTbsp.value * 24).toFixed(2);
+        organicLiquidDrops.value = (steviaTbsp.value * 4.8).toFixed(2);
+
+        orangicliquidTsp2.value = (steviaTbsp.value * 24).toFixed(2);
+        organicLiquidDrops2.value = (steviaTbsp.value * 4.8).toFixed(2);
+    }
+}
+
+function steviaConvTsp(val) {
+    with(document.conv) {
+	    
+	    // Stevia to Sugar Conversion
+		sugarCups.value = (steviaTsp.value / 6).toFixed(2);
+		sugarTbsp.value = (steviaTsp.value / .375).toFixed(2);
+		sugarTsp.value = (steviaTsp.value * 8).toFixed(2);
+		
+		// Basic Conversions
+		steviaCups.value = (steviaTsp.value / 48).toFixed(2);
+		steviaTbsp.value = (steviaTsp.value / 3).toFixed(2);
+		steviaPackets.value = (steviaTsp.value * 4).toFixed(2);
+		steviaDrops.value = (steviaTsp.value * 4 * 8).toFixed(0);
+		steviaLiquidTsp.value = (steviaTsp.value * 4 * 8 / 96).toFixed(2);
+		//sugarLeafCups.value = (steviaTsp.value * 0.0555).toFixed(2);
+		//sugarLeafTbsp.value = (steviaTsp.value * 0.8888333333).toFixed(2);
+		//sugarLeafTsp.value = (steviaTsp.value * 2.666666667).toFixed(2);
+		steviaExtractTsp.value = (steviaTsp.value / 24).toFixed(2);
+		
+		// Better Than Sugar User Conversions
+		btsCups.value = (steviaTsp.value / 6).toFixed(2);
+		btsTbsp.value = (steviaTsp.value /.375).toFixed(2);
+		btsTsp.value = (steviaTsp.value * 8).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Powder User Conversions
+		orangicpowderCups.value = (steviaTsp.value / 6).toFixed(2);
+		orangicpowderTbsp.value = (steviaTsp.value * .375).toFixed(2);
+		orangicpowderTsp.value = (steviaTsp.value * 8).toFixed(2);
+		orangicpowderPkt.value = (steviaTsp.value * 8).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (steviaTsp.value * 8).toFixed(2);
+        organicLiquidDrops.value = (steviaTsp.value * 1.6).toFixed(2);
+
+        orangicliquidTsp2.value = (steviaTsp.value * 8).toFixed(2);
+        organicLiquidDrops2.value = (steviaTsp.value * 1.6).toFixed(2);
+    }
+}
+
+function steviaConvPackets(val) {
+    with(document.conv) {
+	    
+	    // Stevia to Sugar Conversion
+	    sugarCups.value = (steviaPackets.value / 24).toFixed(2);
+	    sugarTbsp.value = (steviaPackets.value / 1.5).toFixed(2);
+	    sugarTsp.value = (steviaPackets.value * 2).toFixed(2);
+		
+		// Basic Conversions
+		steviaCups.value = (steviaPackets.value / 24 / 8).toFixed(2);
+		steviaTbsp.value = (steviaPackets.value / 12).toFixed(2);
+		steviaTsp.value = (steviaPackets.value / 4).toFixed(2);
+		steviaDrops.value = (steviaPackets.value * 8).toFixed(0);
+		steviaLiquidTsp.value = (steviaPackets.value * 8 / 96).toFixed(2);
+		//sugarLeafCups.value = (steviaPackets.value * 0.013875).toFixed(2);
+		//sugarLeafTbsp.value = (steviaPackets.value * 0.2222083333).toFixed(2);
+		//sugarLeafTsp.value = (steviaPackets.value * 0.6666666667).toFixed(2);
+		steviaExtractTsp.value = (steviaPackets.value / 96).toFixed(2);
+		
+		// Better Than Sugar User Conversions
+		btsCups.value = (steviaPackets.value / 24).toFixed(2);
+		btsTbsp.value = (steviaPackets.value / 1.5).toFixed(2);
+		btsTsp.value = (steviaPackets.value * 2).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Powder User Conversions
+		orangicpowderCups.value = (steviaPackets.value / 24).toFixed(2);
+		orangicpowderTbsp.value = (steviaPackets.value / 1.5).toFixed(2);
+		orangicpowderTsp.value = (steviaPackets.value * 2).toFixed(2);
+		orangicpowderPkt.value = (steviaPackets.value * 2).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (steviaPackets.value * 2).toFixed(2);
+        organicLiquidDrops.value = (steviaPackets.value * .4).toFixed(2);
+
+        orangicliquidTsp2.value = (steviaPackets.value * 2).toFixed(2);
+        organicLiquidDrops2.value = (steviaPackets.value * .4).toFixed(2);
+    }       
+}
+
+function steviaConvLiquidTsp(val) {
+    with(document.conv) {
+	    
+	    // Stevia to Sugar Conversion
+	    sugarCups.value = (steviaLiquidTsp.value / 6 / 4 / 8 * 96).toFixed(2);
+		sugarTsp.value = ((steviaLiquidTsp.value * 8) / 4 / 8 * 96).toFixed(2);
+		sugarTbsp.value = (steviaLiquidTsp.value / .125 / 3 / 4 / 8 * 96).toFixed(2);
+		
+		// Basic Conversions
+		steviaCups.value = (steviaLiquidTsp.value / 24 / 8 / 8 * 96).toFixed(2);
+		steviaTbsp.value = (steviaLiquidTsp.value / 3 / 4 / 8 * 96).toFixed(2);
+		steviaTsp.value = (steviaLiquidTsp.value / 4 / 8 * 96).toFixed(2);
+		steviaPackets.value = (steviaLiquidTsp.value / 8 * 96).toFixed(2);
+		steviaDrops.value = (steviaLiquidTsp.value * 96).toFixed(0);
+		//sugarLeafCups.value = (steviaLiquidTsp.value * 0.1665).toFixed(2);
+		//sugarLeafTbsp.value = (steviaLiquidTsp.value * 2.6665).toFixed(2);
+		//sugarLeafTsp.value = (steviaLiquidTsp.value * 8).toFixed(2);
+		steviaExtractTsp.value = (steviaLiquidTsp.value / 8).toFixed(2);
+		
+		// Better Than Sugar User Conversions
+	    btsCups.value = (steviaLiquidTsp.value / 6 / 4 / 8 * 96).toFixed(2);
+		btsTbsp.value = (steviaLiquidTsp.value / .125 / 3 / 4 / 8 * 96).toFixed(2);
+		btsTsp.value = ((steviaLiquidTsp.value * 8) / 4 / 8 * 96).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Powder User Conversions
+		orangicpowderCups.value = (steviaLiquidTsp.value / 6 / 4 / 8 * 96).toFixed(2);
+		orangicpowderTbsp.value = (steviaLiquidTsp.value / .125 / 3 / 4 / 8 * 96).toFixed(2);
+		orangicpowderTsp.value = ((steviaLiquidTsp.value * 8) / 4 / 8 * 96).toFixed(2);
+		orangicpowderPkt.value = ((steviaLiquidTsp.value * 8) / 4 / 8 * 96).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (((steviaLiquidTsp * 8) / 4 / 8 * 96)).toFixed(2);
+        organicLiquidDrops.value = (((steviaLiquidTsp.value *  8) / 4 / 8 * 96)/5).toFixed(2);
+
+        orangicliquidTsp2.value = (((steviaLiquidTsp * 8) / 4 / 8 * 96)).toFixed(2);
+        organicLiquidDrops2.value = (((steviaLiquidTsp.value *  8) / 4 / 8 * 96)/5).toFixed(2);
+    }       
+}
+
+function steviaConvDrops(val) {
+    with(document.conv) {
+	    
+	    // Stevia to Sugar Conversion
+		sugarTsp.value = ((steviaDrops.value * 8) / 4 / 8).toFixed(2);
+		sugarTbsp.value = (steviaDrops.value / .125 / 3 / 4 / 8).toFixed(2);
+		sugarCups.value = (steviaDrops.value / 6 / 4 / 8).toFixed(2);
+		
+		// Basic Conversions
+		steviaPackets.value = (steviaDrops.value / 8).toFixed(2);
+		steviaTsp.value = (steviaDrops.value / 4 / 8).toFixed(2);
+		steviaTbsp.value = (steviaDrops.value / 3 / 4 / 8).toFixed(2);
+		steviaCups.value = (steviaDrops.value / 24 / 8 / 8).toFixed(2);
+		steviaLiquidTsp.value = (steviaDrops.value / 96).toFixed(2);
+		//sugarLeafCups.value = (steviaDrops.value * 0.001734375).toFixed(2);
+		//sugarLeafTbsp.value = (steviaDrops.value * 0.02777604167).toFixed(2);
+		//sugarLeafTsp.value = (steviaDrops.value * 0.08333333333).toFixed(2);
+		steviaExtractTsp.value = (steviaDrops.value / 768).toFixed(2);
+		
+		// Better Than Sugar User Conversions
+		btsCups.value = (steviaDrops.value / 6 / 4 / 8).toFixed(2);
+		btsTbsp.value = (steviaDrops.value / .125 / 3 / 4 / 8).toFixed(2);
+		btsTsp.value = ((steviaDrops.value * 8) / 4 / 8).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Powder User Conversions
+		orangicpowderCups.value = (steviaDrops.value / 6 / 4 / 8).toFixed(2);
+		orangicpowderTbsp.value = (steviaDrops.value / .125 / 3 / 4 / 8).toFixed(2);
+		orangicpowderTsp.value = ((steviaDrops.value * 8) / 4 / 8).toFixed(2);
+		orangicpowderPkt.value = ((steviaDrops.value * 8) / 4 / 8).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (((steviaDrops.value * 8) / 4 / 8)).toFixed(2);
+        organicLiquidDrops.value = (((steviaDrops.value * 8) / 4 / 8)/5).toFixed(2);
+
+        orangicliquidTsp2.value = (((steviaDrops.value * 8) / 4 / 8)).toFixed(2);
+        organicLiquidDrops2.value = (((steviaDrops.value * 8) / 4 / 8)/5).toFixed(2);
+    }       
+}
+
+function steviaConvSugarLeafCups(val) {
+    with(document.conv) {
+	    
+	    // Stevia to Sugar Conversion
+		sugarCups.value = (sugarLeafCups.value * 3).toFixed(2);
+		sugarTbsp.value = (sugarLeafCups.value * 48).toFixed(2);
+		sugarTsp.value = (sugarLeafCups.value * 144).toFixed(2);
+		
+		// Basic Conversions
+		steviaCups.value = (sugarLeafCups.value * 0.3753753754).toFixed(2);
+		steviaTbsp.value = (sugarLeafCups.value * 6).toFixed(2);
+		steviaTsp.value = (sugarLeafCups.value * 18).toFixed(2);
+		steviaPackets.value = (sugarLeafCups.value * 72).toFixed(2);
+		steviaLiquidTsp.value = (sugarLeafCups.value * 6).toFixed(2);
+		steviaDrops.value = (sugarLeafCups.value * 576.5765766).toFixed(0);
+		//sugarLeafTbsp.value = (sugarLeafCups.value * 16).toFixed(2);
+		//sugarLeafTsp.value = (sugarLeafCups.value * 48).toFixed(2);
+		steviaExtractTsp.value = (sugarLeafCups.value * 0.7507507508).toFixed(2);
+		
+		// Better Than Sugar User Conversions
+		btsCups.value = (sugarLeafCups.value*3).toFixed(2);
+		btsTbsp.value = (sugarLeafCups.value * 48).toFixed(2);
+		btsTsp.value = (sugarLeafCups.value * 144).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Powder User Conversions
+		orangicpowderCups.value = (sugarLeafCups.value*3).toFixed(2);
+		orangicpowderTbsp.value = (sugarLeafCups.value * 48).toFixed(2);
+		orangicpowderTsp.value = (sugarLeafCups.value * 144).toFixed(2);
+		orangicpowderPkt.value = (sugarLeafCups.value * 144).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (sugarLeafCups.value * 144).toFixed(2);
+        organicLiquidDrops.value = (sugarLeafCups.value* 28.8).toFixed(2);
+
+        orangicliquidTsp2.value = (sugarLeafCups.value * 144).toFixed(2);
+        organicLiquidDrops2.value = (sugarLeafCups.value* 28.8).toFixed(2);
+    }       
+}
+
+function steviaConvSugarLeafTbsp(val) {
+    with(document.conv) {
+	    
+	    // Stevia to Sugar Conversion
+		sugarCups.value = (sugarLeafTbsp.value * 0.1875117195).toFixed(2);
+		sugarTbsp.value = (sugarLeafTbsp.value * 0.1875117195 * 16).toFixed(2);
+		sugarTsp.value = (sugarLeafTbsp.value * 0.1875117195 * 48).toFixed(2);
+		
+		// Basic Conversions
+		steviaCups.value = (sugarLeafTbsp.value * 0.02343896494).toFixed(2);
+		steviaTbsp.value = (sugarLeafTbsp.value * 0.375023439).toFixed(2);
+		steviaTsp.value = (sugarLeafTbsp.value * 1.125070317).toFixed(2);
+		steviaPackets.value = (sugarLeafTbsp.value * 4.500281268).toFixed(2);
+		steviaLiquidTsp.value = (sugarLeafTbsp.value * 0.375023439).toFixed(2);
+		steviaDrops.value = (sugarLeafTbsp.value * 0.375023439 * 96).toFixed(0);
+		//sugarLeafCups.value = (sugarLeafTbsp.value * 0.06244140259).toFixed(2);
+		//sugarLeafTsp.value = (sugarLeafTbsp.value * 3.000187512).toFixed(2);
+		steviaExtractTsp.value = (sugarLeafTbsp.value * 0.04687792987).toFixed(2);
+		
+		// Better Than Sugar User Conversions
+		btsCups.value = (sugarLeafTbsp.value * 0.1875117195).toFixed(2);
+		btsTbsp.value = (sugarLeafTbsp.value * 0.1875117195 * 16).toFixed(2);
+		btsTsp.value = (sugarLeafTbsp.value * 0.1875117195 * 48).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Powder User Conversions
+		orangicpowderCups.value = (sugarLeafTbsp.value * 0.1875117195).toFixed(2);
+		orangicpowderTbsp.value = (sugarLeafTbsp.value * 0.1875117195 * 16).toFixed(2);
+		orangicpowderTsp.value = (sugarLeafTbsp.value * 0.1875117195 * 48).toFixed(2);
+		orangicpowderPkt.value = (sugarLeafTbsp.value * 0.1875117195 * 48).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = ((sugarLeafTbsp.value * 0.1875117195 * 48)).toFixed(2);
+        organicLiquidDrops.value = ((sugarLeafTbsp.value * 0.1875117195 * 48) / 5).toFixed(2);
+
+        orangicliquidTsp2.value = ((sugarLeafTbsp.value * 0.1875117195 * 48)).toFixed(2);
+        organicLiquidDrops2.value = ((sugarLeafTbsp.value * 0.1875117195 * 48) / 5).toFixed(2);
+    }       
+}
+
+function steviaConvSugarLeafTsp(val) {
+    with(document.conv) {
+	    
+	    // Stevia to Sugar Conversion
+		sugarCups.value = (sugarLeafTsp.value / 16).toFixed(2);
+		sugarTbsp.value = (sugarLeafTsp.value / 1).toFixed(2);
+		sugarTsp.value = (sugarLeafTsp.value * 3).toFixed(2);
+		
+		// Basic Conversions
+		steviaCups.value = (sugarLeafTsp.value * 0.0078125).toFixed(2);
+		steviaTbsp.value = (sugarLeafTsp.value * 0.125).toFixed(2);
+		steviaTsp.value = (sugarLeafTsp.value * 0.375).toFixed(2);
+		steviaPackets.value = (sugarLeafTsp.value * 1.5).toFixed(2);
+		steviaLiquidTsp.value = (sugarLeafTsp.value / 8).toFixed(2);
+		steviaDrops.value = (sugarLeafTsp.value * 12).toFixed(0);
+		//sugarLeafCups.value = (sugarLeafTsp.value * 0.0208125).toFixed(2);
+		//sugarLeafTbsp.value = (sugarLeafTsp.value * 0.3333125).toFixed(2);
+		steviaExtractTsp.value = (sugarLeafTsp.value / 64).toFixed(2);
+		
+		// Better Than Sugar User Conversions
+		btsCups.value = (sugarLeafTsp.value / 16).toFixed(2);
+		btsTbsp.value = (sugarLeafTsp.value /1).toFixed(2);
+		btsTsp.value = (sugarLeafTsp.value * 3).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Powder User Conversions
+		orangicpowderCups.value = (sugarLeafTsp.value / 16).toFixed(2);
+		orangicpowderTbsp.value = (sugarLeafTsp.value /1).toFixed(2);
+		orangicpowderTsp.value = (sugarLeafTsp.value * 3).toFixed(2);
+		orangicpowderPkt.value = (sugarLeafTsp.value * 3).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (sugarLeafTsp.value * 3).toFixed(2);
+        organicLiquidDrops.value = (sugarLeafTsp.value * .6).toFixed(2);
+
+        orangicliquidTsp2.value = (sugarLeafTsp.value * 3).toFixed(2);
+        organicLiquidDrops2.value = (sugarLeafTsp.value * .6).toFixed(2);
+    }       
+}
+
+
+function steviaConvExtractTsp(val) {
+    with(document.conv) {
+	    
+	    // Stevia to Sugar Conversion
+		sugarCups.value = (steviaExtractTsp.value * 4).toFixed(2);
+		sugarTbsp.value = (steviaExtractTsp.value * 64).toFixed(2);
+		sugarTsp.value = (steviaExtractTsp.value * 192).toFixed(2);
+
+		
+		// Basic Conversions
+		steviaCups.value = (steviaExtractTsp.value / 2).toFixed(2);
+		steviaTbsp.value = (steviaExtractTsp.value * 8).toFixed(2);
+		steviaTsp.value = (steviaExtractTsp.value * 24).toFixed(2);
+		steviaPackets.value = (steviaExtractTsp.value * 96).toFixed(2);
+		steviaLiquidTsp.value = (steviaExtractTsp.value * 8).toFixed(2);
+		steviaDrops.value = (steviaExtractTsp.value * 768).toFixed(2);
+		//sugarLeafCups.value = (steviaExtractTsp.value * 1.332).toFixed(2);
+		//sugarLeafTbsp.value = (steviaExtractTsp.value * 21.332).toFixed(2);
+		//sugarLeafTsp.value = (steviaExtractTsp.value * 64).toFixed(2);
+		
+		// Better Than Sugar User Conversions
+		btsCups.value = (steviaExtractTsp.value * 4).toFixed(2);
+		btsTbsp.value = (steviaExtractTsp.value * 64).toFixed(2);
+		btsTsp.value = (steviaExtractTsp.value * 192).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Powder User Conversions
+		orangicpowderCups.value = (steviaExtractTsp.value * 4).toFixed(2);
+		orangicpowderTbsp.value = (steviaExtractTsp.value * 64).toFixed(2);
+		orangicpowderTsp.value = (steviaExtractTsp.value * 192).toFixed(2);
+		orangicpowderPkt.value = (steviaExtractTsp.value * 192).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (steviaExtractTsp * 192).toFixed(2);
+        organicLiquidDrops.value = (steviaExtractTsp.value *  38.4).toFixed(2);
+
+        orangicliquidTsp2.value = (steviaExtractTsp * 192).toFixed(2);
+        organicLiquidDrops2.value = (steviaExtractTsp.value *  38.4).toFixed(2);
+    }       
+}
+function btsConvCups(val) {
+    with(document.conv) {
+	    
+        // Stevia to Sugar Conversion
+        sugarCups.value = (btsCups.value * 1).toFixed(2);
+        sugarTbsp.value = (btsCups.value * 16).toFixed(2);
+        sugarTsp.value = (btsCups.value * 48).toFixed(2);
+
+		
+        // Basic Conversions
+        steviaCups.value = (btsCups.value * .125).toFixed(2);
+        steviaTbsp.value = (btsCups.value * 2).toFixed(2);
+        steviaTsp.value = (btsCups.value * 1).toFixed(2);
+        steviaPackets.value = (btsCups.value * 6 * 4).toFixed(2);
+        steviaLiquidTsp.value = (btsCups.value * 6 * 4 * 8).toFixed(2);
+        steviaDrops.value = (btsCups.value * 3 * 48).toFixed(2);
+       // sugarLeafCups.value = (btsCups.value / 3).toFixed(2);
+      //  sugarLeafTbsp.value = (btsCups.value / 3 * 16).toFixed(2);
+        //sugarLeafTsp.value = (btsCups.value / 3 * 48).toFixed(2);
+        steviaExtractTsp.value = (btsCups.value / 4).toFixed(2);
+		
+        // Better Than Sugar User Conversions
+        btsTbsp.value = (btsCups.value * 16).toFixed(2);
+        btsTsp.value = (btsCups.value * 48).toFixed(2);
+		
+        // Amount of Organic Monk Fruit Powder User Conversions
+        orangicpowderCups.value = (btsCups.value * 1).toFixed(2);
+        orangicpowderTbsp.value = (btsCups.value * 16).toFixed(2);
+        orangicpowderTsp.value = (btsCups.value * 48).toFixed(2);
+        orangicpowderPkt.value = (btsCups.value * 48).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (btsCups.value * 48).toFixed(2);
+        organicLiquidDrops.value = (btsCups.value * 9.6).toFixed(2);
+
+        orangicliquidTsp2.value = (btsCups.value * 48).toFixed(2);
+        organicLiquidDrops2.value = (btsCups.value * 9.6).toFixed(2);
+    }       
+}
+function btsConvTbsp(val) {
+    with(document.conv) {
+	    
+        // Stevia to Sugar Conversion
+        sugarCups.value = (btsTbsp.value * .0625).toFixed(2);
+        sugarTbsp.value = (btsTbsp.value * 1).toFixed(2);
+        sugarTsp.value = (btsTbsp.value * 3).toFixed(2);
+
+		
+        // Basic Conversions
+        steviaCups.value = (btsTbsp.value * .125 * .0625).toFixed(2);
+        steviaTbsp.value = (btsTbsp.value * .125).toFixed(2);
+        steviaTsp.value = (btsTbsp.value * .125 * 3).toFixed(2);
+        steviaPackets.value = (btsTbsp.value * .125 * 3 * 4).toFixed(2);
+        steviaLiquidTsp.value = (btsTbsp.value * .125 * 3 * 4 * 8 / 96).toFixed(2);
+        steviaDrops.value = (btsTbsp.value * .125 * 3 * 5 * 8).toFixed(2);
+       // sugarLeafCups.value = (btsTbsp.value / 16 / 3).toFixed(2);
+       // sugarLeafTbsp.value = (btsTbsp.value  / 3).toFixed(2);
+        //sugarLeafTsp.value = (btsTbsp.value / 1).toFixed(2);
+        steviaExtractTsp.value = (btsTbsp.value  / 64).toFixed(2);
+		
+        // Better Than Sugar User Conversions
+        btsCups.value = (btsTbsp.value * .0625).toFixed(2);
+        btsTsp.value = (btsTbsp.value * 3).toFixed(2);
+		
+        // Amount of Organic Monk Fruit Powder User Conversions
+        orangicpowderCups.value = (btsTbsp.value * .0625).toFixed(2);
+        orangicpowderTbsp.value = (btsTbsp.value * 1).toFixed(2);
+        orangicpowderTsp.value = (btsTbsp.value * 3).toFixed(2);
+        orangicpowderPkt.value = (btsTbsp.value * 3).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (btsTbsp.value * 3).toFixed(2);
+        organicLiquidDrops.value = (btsTbsp.value * .6).toFixed(2);
+
+        orangicliquidTsp2.value = (btsTbsp.value * 3).toFixed(2);
+        organicLiquidDrops2.value = (btsTbsp.value * .6).toFixed(2);
+    }       
+}
+function btsConvTsp(val) {
+    with(document.conv) {
+	    
+        // Stevia to Sugar Conversion
+        sugarCups.value = (btsTsp.value / 48).toFixed(2);
+        sugarTbsp.value = (btsTsp.value / 3).toFixed(2);
+        sugarTsp.value = (btsTsp.value * 1).toFixed(2);
+
+		
+        // Basic Conversions
+        steviaCups.value = (btsTsp.value / 384).toFixed(2);
+        steviaTbsp.value = (btsTsp.value / 24).toFixed(2);
+        steviaTsp.value = (btsTsp.value / 8).toFixed(2);
+        steviaPackets.value = ((btsTsp.value / 8) *4).toFixed(2);
+        steviaLiquidTsp.value = ((btsTsp.value / 8) * 4 * 8 / 96).toFixed(2);
+        steviaDrops.value = ((btsTsp.value / 8) * 5 * 8).toFixed(2);
+       // sugarLeafCups.value = (btsTsp.value /  16 / 9).toFixed(2);
+       // sugarLeafTbsp.value = (btsTsp.value  / 9).toFixed(2);
+        //sugarLeafTsp.value = (btsTsp / 3).toFixed(2);
+        steviaExtractTsp.value = (btsTsp.value / 192).toFixed(2);
+		
+        // Better Than Sugar User Conversions
+        btsCups.value = (btsTsp.value / 48).toFixed(2);
+        btsTbsp.value = (btsTsp.value / 3).toFixed(2);
+		
+        // Amount of Organic Monk Fruit Powder User Conversions
+        orangicpowderCups.value = (btsTsp.value / 48).toFixed(2);
+        orangicpowderTbsp.value = (btsTsp.value / 3).toFixed(2);
+        orangicpowderTsp.value = (btsTsp.value * 1).toFixed(2);
+        orangicpowderPkt.value = (btsTsp.value * 1).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (btsTsp.value * 1).toFixed(2);
+        organicLiquidDrops.value = (btsTsp.value / 5).toFixed(2);
+
+        orangicliquidTsp2.value = (btsTsp.value * 1).toFixed(2);
+        organicLiquidDrops2.value = (btsTsp.value / 5).toFixed(2);
+    }       
+}
+
+function orangicpowderConvCups(val) {
+    with(document.conv) {
+	    
+        // Stevia to Sugar Conversion
+        sugarCups.value = (orangicpowderCups.value * 1).toFixed(2);
+        sugarTbsp.value = (orangicpowderCups.value * 16).toFixed(2);
+        sugarTsp.value = (orangicpowderCups.value * 48).toFixed(2);
+
+        // Basic Conversions
+        steviaCups.value = (orangicpowderCups.value * .125).toFixed(2);
+        steviaTbsp.value = (orangicpowderCups.value * 2).toFixed(2);
+        steviaTsp.value = (orangicpowderCups.value * 1).toFixed(2);
+        steviaPackets.value = (orangicpowderCups.value * 6 * 4).toFixed(2);
+        steviaLiquidTsp.value = (orangicpowderCups.value * 6 * 4 * 8).toFixed(2);
+        steviaDrops.value = (orangicpowderCups.value * 3 * 48).toFixed(2);
+       // sugarLeafCups.value = (orangicpowderCups.value / 3).toFixed(2);
+       // sugarLeafTbsp.value = (orangicpowderCups.value / 3 * 16).toFixed(2);
+       // sugarLeafTsp.value = (orangicpowderCups.value / 3 * 48).toFixed(2);
+        steviaExtractTsp.value = (orangicpowderCups.value / 4).toFixed(2);
+		
+        // Better Than Sugar User Conversions
+        btsCups.value = (orangicpowderCups.value * 1).toFixed(2);
+        btsTbsp.value = (orangicpowderCups.value * 16).toFixed(2);
+        btsTsp.value = (orangicpowderCups.value * 48).toFixed(2);
+		
+        // Amount of Organic Monk Fruit Powder User Conversions
+        orangicpowderTbsp.value = (orangicpowderCups.value * 16).toFixed(2);
+        orangicpowderTsp.value = (orangicpowderCups.value * 48).toFixed(2);
+        orangicpowderPkt.value = (orangicpowderCups.value * 48).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (orangicpowderCups.value * 48).toFixed(2);
+        organicLiquidDrops.value = (orangicpowderCups.value * 9.6).toFixed(2);
+
+        orangicliquidTsp2.value = (orangicpowderCups.value * 48).toFixed(2);
+        organicLiquidDrops2.value = (orangicpowderCups.value * 9.6).toFixed(2);
+    }
+}
+function orangicpowderConvTbsp(val) {
+    with(document.conv) {
+	    
+        // Stevia to Sugar Conversion
+        sugarCups.value = (orangicpowderTbsp.value * .0625).toFixed(2);
+        sugarTbsp.value = (orangicpowderTbsp.value * 1).toFixed(2);
+        sugarTsp.value = (orangicpowderTbsp.value * 3).toFixed(2);
+
+        // Basic Conversions
+        steviaCups.value = (orangicpowderTbsp.value * .125 * .0625).toFixed(2);
+        steviaTbsp.value = (orangicpowderTbsp.value * .125).toFixed(2);
+        steviaTsp.value = (orangicpowderTbsp.value * .125 * 3).toFixed(2);
+        steviaPackets.value = (orangicpowderTbsp.value * .125 * 3 * 4).toFixed(2);
+        steviaLiquidTsp.value = (orangicpowderTbsp.value * .125 * 3 * 4 * 8 / 96).toFixed(2);
+        steviaDrops.value = (orangicpowderTbsp.value * .125 * 3 * 5 * 8).toFixed(2);
+       // sugarLeafCups.value = (orangicpowderTbsp.value / 16 / 3).toFixed(2);
+        //sugarLeafTbsp.value = (orangicpowderTbsp.value  / 3).toFixed(2);
+        //sugarLeafTsp.value = (orangicpowderTbsp.value / 1).toFixed(2);
+        steviaExtractTsp.value = (orangicpowderTbsp.value  / 64).toFixed(2);
+		
+        // Better Than Sugar User Conversions
+        btsCups.value = (orangicpowderTbsp.value * .0625).toFixed(2);
+        btsTbsp.value = (orangicpowderTbsp.value * 1).toFixed(2);
+        btsTsp.value = (orangicpowderTbsp.value * 3).toFixed(2);
+		
+        // Amount of Organic Monk Fruit Powder User Conversions
+        orangicpowderCups.value = (orangicpowderTbsp.value * .0625).toFixed(2);
+        orangicpowderTsp.value = (orangicpowderTbsp.value * 3).toFixed(2);
+        orangicpowderPkt.value = (orangicpowderTbsp.value * 3).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (orangicpowderTbsp.value * 3).toFixed(2);
+        organicLiquidDrops.value = (orangicpowderTbsp.value * .6).toFixed(2);
+
+        orangicliquidTsp2.value = (orangicpowderTbsp.value * 3).toFixed(2);
+        organicLiquidDrops2.value = (orangicpowderTbsp.value * .6).toFixed(2);
+    }
+}
+function orangicpowderConvTsp(val) {
+    with(document.conv) {
+	    
+        // Stevia to Sugar Conversion
+        sugarCups.value = (orangicpowderTsp.value / 48).toFixed(2);
+        sugarTbsp.value = (orangicpowderTsp.value / 3).toFixed(2);
+        sugarTsp.value = (orangicpowderTsp.value * 1).toFixed(2);
+
+        // Basic Conversions
+        steviaCups.value = (orangicpowderTsp.value / 384).toFixed(2);
+        steviaTbsp.value = (orangicpowderTsp.value / 24).toFixed(2);
+        steviaTsp.value = (orangicpowderTsp.value / 8).toFixed(2);
+        steviaPackets.value = ((orangicpowderTsp.value / 8) *4).toFixed(2);
+        steviaLiquidTsp.value = ((orangicpowderTsp.value / 8) * 4 * 8 / 96).toFixed(2);
+        steviaDrops.value = ((orangicpowderTsp.value / 8) * 5 * 8).toFixed(2);
+       // sugarLeafCups.value = (orangicpowderTsp.value /  16 / 9).toFixed(2);
+        //sugarLeafTbsp.value = (orangicpowderTsp.value  / 9).toFixed(2);
+        //sugarLeafTsp.value = (orangicpowderTsp / 3).toFixed(2);
+        steviaExtractTsp.value = (orangicpowderTsp.value / 192).toFixed(2);
+		
+        // Better Than Sugar User Conversions
+        btsCups.value = (orangicpowderTsp.value / 48).toFixed(2);
+        btsTbsp.value = (orangicpowderTsp.value / 3).toFixed(2);
+        btsTsp.value = (orangicpowderTsp.value * 1).toFixed(2);
+		
+        // Amount of Organic Monk Fruit Powder User Conversions
+        orangicpowderCups.value = (orangicpowderTsp.value / 48).toFixed(2);
+        orangicpowderTbsp.value = (orangicpowderTsp.value / 3).toFixed(2);
+        orangicpowderPkt.value = (orangicpowderTsp.value * 1).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (orangicpowderTsp.value * 1).toFixed(2);
+        organicLiquidDrops.value = (orangicpowderTsp.value / 5).toFixed(2);
+
+        orangicliquidTsp2.value = (orangicpowderTsp.value * 1).toFixed(2);
+        organicLiquidDrops2.value = (orangicpowderTsp.value / 5).toFixed(2);
+    }
+}
+function orangicpowderConvPkt(val) {
+    with(document.conv) {
+	    
+        // Stevia to Sugar Conversion
+        sugarCups.value = (orangicpowderPkt.value / 48).toFixed(2);
+        sugarTbsp.value = (orangicpowderPkt.value / 3).toFixed(2);
+        sugarTsp.value = (orangicpowderPkt.value * 1).toFixed(2);
+
+        // Basic Conversions
+        steviaCups.value = (orangicpowderPkt.value / 384).toFixed(2);
+        steviaTbsp.value = (orangicpowderPkt.value / 24).toFixed(2);
+        steviaTsp.value = (orangicpowderPkt.value / 8).toFixed(2);
+        steviaPackets.value = ((orangicpowderPkt.value / 8) *4).toFixed(2);
+        steviaLiquidTsp.value = ((orangicpowderPkt.value / 8) * 4 * 8 / 96).toFixed(2);
+        steviaDrops.value = ((orangicpowderPkt.value / 8) * 5 * 8).toFixed(2);
+       // sugarLeafCups.value = (orangicpowderPkt.value /  16 / 9).toFixed(2);
+        //sugarLeafTbsp.value = (orangicpowderPkt.value  / 9).toFixed(2);
+        //sugarLeafTsp.value = (orangicpowderPkt.value / 3).toFixed(2);
+        steviaExtractTsp.value = (orangicpowderPkt.value / 192).toFixed(2);
+		
+        // Better Than Sugar User Conversions
+        btsCups.value = (orangicpowderPkt.value / 48).toFixed(2);
+        btsTbsp.value = (orangicpowderPkt.value / 3).toFixed(2);
+        btsTsp.value = (orangicpowderPkt.value * 1).toFixed(2);
+		
+        // Amount of Organic Monk Fruit Powder User Conversions
+        orangicpowderCups.value = (orangicpowderPkt.value / 48).toFixed(2);
+        orangicpowderTbsp.value = (orangicpowderPkt.value / 3).toFixed(2);
+        orangicpowderTsp.value = (orangicpowderPkt.value * 1).toFixed(2);
+		
+		// Amount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (orangicpowderPkt/value * 1).toFixed(2);
+        organicLiquidDrops.value = (orangicpowderPkt.value / 5).toFixed(2);
+
+        orangicliquidTsp2.value = (orangicpowderPkt/value * 1).toFixed(2);
+        organicLiquidDrops2.value = (orangicpowderPkt.value / 5).toFixed(2);
+    }
+}
+function orangicliquidConvTsp(val) {
+	    
+    // Stevia to Sugar Conversion
+    sugarCups.value = (orangicliquidTsp.value / 48).toFixed(2);
+    sugarTbsp.value = (orangicliquidTsp.value / 3).toFixed(2);
+    sugarTsp.value = (orangicliquidTsp.value * 1).toFixed(2);
+
+    // Basic Conversions
+    steviaCups.value = (orangicliquidTsp.value / 384).toFixed(2);
+    steviaTbsp.value = (orangicliquidTsp.value / 24).toFixed(2);
+    steviaTsp.value = (orangicliquidTsp.value / 8).toFixed(2);
+    steviaPackets.value = ((orangicliquidTsp.value / 8) *4).toFixed(2);
+    steviaLiquidTsp.value = ((orangicliquidTsp.value / 8) * 4 * 8 / 96).toFixed(2);
+    steviaDrops.value = ((orangicliquidTsp.value / 8) * 5 * 8).toFixed(2);
+    //sugarLeafCups.value = (orangicliquidTsp.value /  16 / 9).toFixed(2);
+    //sugarLeafTbsp.value = (orangicliquidTsp.value  / 9).toFixed(2);
+    //sugarLeafTsp.value = (orangicliquidTsp.value / 3).toFixed(2);
+    steviaExtractTsp.value = (orangicliquidTsp.value / 192).toFixed(2);
+		
+    // Better Than Sugar User Conversions
+    btsCups.value = (orangicliquidTsp.value / 48).toFixed(2);
+    btsTbsp.value = (orangicliquidTsp.value / 3).toFixed(2);
+    btsTsp.value = (orangicliquidTsp.value * 1).toFixed(2);
+		
+    // Amount of Organic Monk Fruit Powder User Conversions
+    orangicpowderCups.value = (orangicliquidTsp.value / 48).toFixed(2);
+    orangicpowderTbsp.value = (orangicliquidTsp.value / 3).toFixed(2);
+    orangicpowderTsp.value = (orangicliquidTsp.value * 1).toFixed(2);
+    orangicpowderPkt.value = (orangicliquidTsp.value * 1).toFixed(2);
+		
+    // AAmount of Organic Monk Fruit Liquid User Conversions
+    organicLiquidDrops.value = (orangicliquidTsp.value / 5).toFixed(2);
+
+    organicLiquidDrops2.value = (orangicliquidTsp2.value / 5).toFixed(2);
+
+}
+function orangicliquidConvDrops(val) {
+    with(document.conv) {
+	    
+        // Stevia to Sugar Conversion
+        sugarCups.value = (organicLiquidDrops.value / 9.6).toFixed(2);
+        sugarTbsp.value = (organicLiquidDrops.value / .6).toFixed(2);
+        sugarTsp.value = (organicLiquidDrops.value / 5).toFixed(2);
+
+        // Basic Conversions
+        steviaCups.value = (organicLiquidDrops.value / 76.8).toFixed(2);
+        steviaTbsp.value = (organicLiquidDrops.value / 4.8).toFixed(2);
+        steviaTsp.value = (organicLiquidDrops.value / 1.6).toFixed(2);
+        steviaPackets.value = (((organicLiquidDrops.value / 8) *4) / 5).toFixed(2);
+        steviaLiquidTsp.value = (((organicLiquidDrops.value / 8) * 4 * 8 / 96) / 5).toFixed(2);
+        steviaDrops.value = (((organicLiquidDrops.value / 8) * 5 * 8) / 5).toFixed(2);
+       // sugarLeafCups.value = ((organicLiquidDrops.value /  16 / 9) / 5).toFixed(2);
+        //sugarLeafTbsp.value = (organicLiquidDrops.value  / 1.8).toFixed(2);
+        //sugarLeafTsp.value = (organicLiquidDrops.value / .6).toFixed(2);
+        steviaExtractTsp.value = (organicLiquidDrops.value / 38.4).toFixed(2);
+		
+        // Better Than Sugar User Conversions
+        btsCups.value = (organicLiquidDrops.value / 9.6).toFixed(2);
+        btsTbsp.value = (organicLiquidDrops.value / .6).toFixed(2);
+        btsTsp.value = (organicLiquidDrops.value  / 5).toFixed(2);
+		
+        // Amount of Organic Monk Fruit Powder User Conversions
+        orangicpowderCups.value = (organicLiquidDrops.value / 9.6).toFixed(2);
+        orangicpowderTbsp.value = (organicLiquidDrops.value / .6).toFixed(2);
+        orangicpowderTsp.value = (organicLiquidDrops.value  / 5).toFixed(2);
+        orangicpowderPkt.value = (organicLiquidDrops.value  / 5).toFixed(2);
+		
+		// AAmount of Organic Monk Fruit Liquid User Conversions
+        orangicliquidTsp.value = (organicLiquidDrops.value * .2).toFixed(2);
+
+        orangicliquidTsp2.value = (organicLiquidDrops2.value * .2).toFixed(2);
+    }
+}
+
+
+// function checnum(as) {
+//     var dd = as.value;
+//     if (isNaN(dd)) {
+//         dd = dd.substring(0, (dd.length - 1));
+//         as.value = dd;
+//     }
+// }
+
+// function sugarConvCups(val) {
+//     with(document.conv) {
+	    
+// 	    // Sugar to Stevia Conversion
+// 		steviaCups.value = (sugarCups.value * .125).toFixed(2);
+// 		steviaTbsp.value = (sugarCups.value * 2).toFixed(2);
+// 		steviaTsp.value = (sugarCups.value * 6).toFixed(2);
+// // 		steviaPackets.value = (sugarCups.value * 6 * 4).toFixed(2);
+//  		steviaDrops.value = (sugarCups.value * 6 * 4 * 8).toFixed(0);
+//  		steviaLiquidTsp.value = (sugarCups.value * 6 * 4 * 8 / 96).toFixed(2);
+// // 		sugarLeafCups.value = (sugarCups.value / 3).toFixed(2);
+// // 		sugarLeafTbsp.value = (sugarCups.value / 3 * 16).toFixed(2);
+// // 		sugarLeafTsp.value = (sugarCups.value / 3 * 48).toFixed(2);
+//  		steviaExtractTsp.value = (sugarCups.value / 4).toFixed(2);
+		
+// 		// Basic Conversions
+// 		sugarTbsp.value = (sugarCups.value * 1 ).toFixed(2);
+// 		sugarTbsp.value = (sugarCups.value * 16).toFixed(2);
+// 		sugarTsp.value = (sugarCups.value * 48).toFixed(2);
+		
+// 		// Better Than Sugar User Conversions
+// 		btsCups.value = (sugarCups.value * 1).toFixed(2);
+// 		btsTbsp.value = (sugarCups.value * 16).toFixed(2);
+// 		btsTsp.value = (sugarCups.value * 48).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Powder User Conversions
+// 		orangicpowderCups.value = (sugarCups.value * 1).toFixed(2);
+// 		orangicpowderTbsp.value = (sugarCups.value * 16).toFixed(2);
+// 		orangicpowderTsp.value = (sugarCups.value * 48).toFixed(2);
+// 		orangicpowderPkt.value = (sugarCups.value * 48).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+// 		orangicliquidTsp.value = (sugarCups.value / 48).toFixed(2);
+//        // organicLiquidDrops.value = (sugarCups.value / 9.6).toFixed(2);
+//       	orangicliquidCups.value = (sugarCups.value / 192).toFixed(2);
+//       	orangicliquidTbsp.value = (sugarCups.value / 192).toFixed(2);
+//       	orangicliquidPkt.value = (sugarCups.value / 2).toFixed(2);
+//     }
+// }
+
+// function sugarConvTbsp(val) {
+//     with(document.conv) {
+	    
+// 	    // Sugar to Stevia Conversion
+// 		steviaCups.value = (sugarTbsp.value * .125 * .0625).toFixed(2);
+// 		steviaTbsp.value = (sugarTbsp.value * .125).toFixed(2);
+// 		steviaTsp.value = (sugarTbsp.value * .125 * 3).toFixed(2);
+// // 		steviaPackets.value = (sugarTbsp.value * .125 * 3 * 4).toFixed(2);
+//  		steviaDrops.value = (sugarTbsp.value * .125 * 3 * 5 * 8).toFixed(0);
+//  		steviaLiquidTsp.value = (sugarTbsp.value * .125 * 3 * 4 * 8 / 96).toFixed(2);
+// // 		sugarLeafCups.value = (sugarTbsp.value / 16 / 3).toFixed(2);
+// // 		sugarLeafTbsp.value = (sugarTbsp.value / 3).toFixed(2);
+// // 		sugarLeafTsp.value = (sugarTbsp.value / 1).toFixed(2);
+//  		steviaExtractTsp.value = (sugarTbsp.value / 64).toFixed(2);
+		
+// 		// Basic Conversions
+// 		sugarCups.value = (sugarTbsp.value * .0625).toFixed(2);
+// 		sugarTsp.value = (sugarTbsp.value * 3).toFixed(2);
+		
+// 		// Better Than Sugar User Conversions
+// 		btsCups.value = (sugarTbsp.value * .0625).toFixed(2);
+// 		btsTbsp.value = (sugarTbsp.value * 1).toFixed(2);
+// 		btsTsp.value = (sugarTbsp.value * 3).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Powder User Conversions
+// 		orangicpowderCups.value = (sugarTbsp.value * .0625).toFixed(2);
+// 		orangicpowderTbsp.value = (sugarTbsp.value * 1).toFixed(2);
+// 		orangicpowderTsp.value = (sugarTbsp.value * 3).toFixed(2);
+// 		orangicpowderPkt.value = (sugarTbsp.value * 3).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (sugarTbsp.value * 3).toFixed(2);
+//        // organicLiquidDrops.value = (sugarTbsp.value * .6).toFixed(2);
+//       	orangicliquidCups.value = (sugarTbsp.value / 192).toFixed(2);
+//       orangicliquidTbsp.value = (sugarTbsp.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (sugarTbsp.value / 2).toFixed(2);
+//     }
+// }
+
+// function sugarConvTsp(val) {
+//     with(document.conv) {
+	    
+// 	    // Sugar to Stevia Conversion
+// 	    steviaCups.value = (sugarTsp.value / 384).toFixed(2);
+// 	    steviaTbsp.value = (sugarTsp.value / 24).toFixed(2);
+// 		steviaTsp.value = (sugarTsp.value / 8).toFixed(2);
+// // 		steviaPackets.value = ((sugarTsp.value / 8) * 4).toFixed(2);
+//  		steviaDrops.value = ((sugarTsp.value / 8) * 5 * 8).toFixed(0);
+//  		steviaLiquidTsp.value = ((sugarTsp.value / 8) * 4 * 8 / 96).toFixed(2);
+// // 		sugarLeafCups.value = (sugarTsp.value / 16 / 9).toFixed(2);
+// // 		sugarLeafTbsp.value = (sugarTsp.value / 9).toFixed(2);
+// // 		sugarLeafTsp.value = (sugarTsp.value / 3).toFixed(2);
+//  		steviaExtractTsp.value = (sugarTsp.value / 192).toFixed(2);
+		
+// 		// Basic Conversions
+// 		sugarCups.value = (sugarTsp.value / 48).toFixed(2);
+// 		sugarTbsp.value = (sugarTsp.value / 3).toFixed(2);
+		
+// 		// Better Than Sugar User Conversions
+// 		btsCups.value = (sugarTsp.value / 48).toFixed(2);
+// 		btsTbsp.value = (sugarTsp.value/3).toFixed(2);
+// 		btsTsp.value = (sugarTsp.value * 1).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Powder User Conversions
+// 		orangicpowderCups.value = (sugarTsp.value/48).toFixed(2);
+// 		orangicpowderTbsp.value = (sugarTsp.value/3).toFixed(2);
+// 		orangicpowderTsp.value = (sugarTsp.value * 1).toFixed(2);
+// 		orangicpowderPkt.value = (sugarTsp.value * 1).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (sugarTsp.value * 1).toFixed(2);
+//        // organicLiquidDrops.value = (sugarTsp.value/5).toFixed(2);
+//       	orangicliquidCups.value = (sugarTsp.value / 192).toFixed(2);
+//       orangicliquidTbsp.value = (sugarTsp.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (sugarTsp.value / 2).toFixed(2);
+//     }
+// }
+
+// function steviaConvCups(val) {
+//     with(document.conv) {
+	    
+// 	    // Stevia to Sugar Conversion
+// 		sugarCups.value = (steviaCups.value * 8).toFixed(2);
+// 		sugarTbsp.value = (steviaCups.value * 128).toFixed(2);
+// 		sugarTsp.value = (steviaCups.value * 384).toFixed(2);
+		
+// 		// Basic Conversions
+// 		steviaTbsp.value = (steviaCups.value * 16).toFixed(2);
+// 		steviaTsp.value = (steviaCups.value * 48).toFixed(2);
+// // 		steviaPackets.value = (steviaCups.value * 24 * 8).toFixed(2);
+//  		steviaDrops.value = (steviaCups.value * 24 * 8 * 8).toFixed(0);
+//  		steviaLiquidTsp.value = (steviaCups.value * 24 * 8 * 8 / 96).toFixed(2);
+// // 		sugarLeafCups.value = (steviaCups.value * 2.664).toFixed(2);
+// // 		sugarLeafTbsp.value = (steviaCups.value * 42.664).toFixed(2);
+// // 		sugarLeafTsp.value = (steviaCups.value * 128).toFixed(2);
+//  		steviaExtractTsp.value = (steviaCups.value * 2).toFixed(2);
+		
+// 		// Better Than Sugar User Conversions
+// 		btsCups.value = (steviaCups.value * 8).toFixed(2);
+// 		btsTbsp.value = (steviaCups.value * 128).toFixed(2);
+// 		btsTsp.value = (steviaCups.value * 384).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Powder User Conversions
+// 		orangicpowderCups.value = (steviaCups.value * 8).toFixed(2);
+// 		orangicpowderTbsp.value = (steviaCups.value * 128).toFixed(2);
+// 		orangicpowderTsp.value = (steviaCups.value * 384).toFixed(2);
+// 		orangicpowderPkt.value = (steviaCups.value * 384).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (steviaCups.value * 348).toFixed(2);
+//        // organicLiquidDrops.value = (steviaCups.value * 76.8).toFixed(2);
+//       	orangicliquidCups.value = (steviaCups.value / 192).toFixed(2);
+//       orangicliquidTbsp.value = (steviaCups.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (steviaCups.value / 2).toFixed(2);
+//     }
+// }
+
+// function steviaConvTbsp(val) {
+//     with(document.conv) {
+	    
+// 	    // Stevia to Sugar Conversion
+// 		sugarCups.value = (steviaTbsp.value / 2).toFixed(2);
+// 		sugarTbsp.value = (steviaTbsp.value * 8).toFixed(2);
+// 		sugarTsp.value = (steviaTbsp.value * 24).toFixed(2);
+		
+// 		// Basic Conversions
+// 		steviaCups.value = (steviaTbsp.value / 16).toFixed(2);
+// 		steviaTsp.value = (steviaTbsp.value * 3).toFixed(2);
+// // 		steviaPackets.value = (steviaTbsp.value * 3 * 4).toFixed(2);
+//  		steviaDrops.value = (steviaTbsp.value * 3 * 4 * 8).toFixed(0);
+//  		steviaLiquidTsp.value = (steviaTbsp.value * 3 * 4 * 8 / 96).toFixed(2);
+// // 		sugarLeafCups.value = (steviaTbsp.value * 0.1665).toFixed(2);
+// // 		sugarLeafTbsp.value = (steviaTbsp.value * 2.6665).toFixed(2);
+// // 		sugarLeafTsp.value = (steviaTbsp.value * 8).toFixed(2);
+//  		steviaExtractTsp.value = (steviaTbsp.value / 8).toFixed(2);
+		
+// 		// Better Than Sugar User Conversions
+// 		btsCups.value = (steviaTbsp.value / 2).toFixed(2);
+// 		btsTbsp.value = (steviaTbsp.value * 8).toFixed(2);
+// 		btsTsp.value = (steviaTbsp.value * 24).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Powder User Conversions
+// 		orangicpowderCups.value = (steviaTbsp.value / 2).toFixed(2);
+// 		orangicpowderTbsp.value = (steviaTbsp.value * 8).toFixed(2);
+// 		orangicpowderTsp.value = (steviaTbsp.value * 24).toFixed(2);
+// 		orangicpowderPkt.value = (steviaTbsp.value * 24).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (steviaTbsp.value * 24).toFixed(2);
+//       //  organicLiquidDrops.value = (steviaTbsp.value * 4.8).toFixed(2);
+//       	orangicliquidCups.value = (steviaTbsp.value / 192).toFixed(2);
+//       orangicliquidTbsp.value = (steviaTbsp.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (steviaTbsp.value / 2).toFixed(2);
+//     }
+// }
+
+// function steviaConvTsp(val) {
+//     with(document.conv) {
+	    
+// 	    // Stevia to Sugar Conversion
+// 		sugarCups.value = (steviaTsp.value / 6).toFixed(2);
+// 		sugarTbsp.value = (steviaTsp.value / .375).toFixed(2);
+// 		sugarTsp.value = (steviaTsp.value * 8).toFixed(2);
+		
+// 		// Basic Conversions
+// 		steviaCups.value = (steviaTsp.value / 48).toFixed(2);
+// 		steviaTbsp.value = (steviaTsp.value / 3).toFixed(2);
+// // 		steviaPackets.value = (steviaTsp.value * 4).toFixed(2);
+//  		steviaDrops.value = (steviaTsp.value * 4 * 8).toFixed(0);
+//  		steviaLiquidTsp.value = (steviaTsp.value * 4 * 8 / 96).toFixed(2);
+// // 		sugarLeafCups.value = (steviaTsp.value * 0.0555).toFixed(2);
+// // 		sugarLeafTbsp.value = (steviaTsp.value * 0.8888333333).toFixed(2);
+// // 		sugarLeafTsp.value = (steviaTsp.value * 2.666666667).toFixed(2);
+//  		steviaExtractTsp.value = (steviaTsp.value / 24).toFixed(2);
+		
+// 		// Better Than Sugar User Conversions
+// 		btsCups.value = (steviaTsp.value / 6).toFixed(2);
+// 		btsTbsp.value = (steviaTsp.value /.375).toFixed(2);
+// 		btsTsp.value = (steviaTsp.value * 8).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Powder User Conversions
+// 		orangicpowderCups.value = (steviaTsp.value / 6).toFixed(2);
+// 		orangicpowderTbsp.value = (steviaTsp.value * .375).toFixed(2);
+// 		orangicpowderTsp.value = (steviaTsp.value * 8).toFixed(2);
+// 		orangicpowderPkt.value = (steviaTsp.value * 8).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (steviaTsp.value * 8).toFixed(2);
+//        //organicLiquidDrops.value = (steviaTsp.value * 1.6).toFixed(2);
+//       	orangicliquidCups.value = (steviaTsp.value / 192).toFixed(2);
+//       orangicliquidTbsp.value = (steviaTsp.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (steviaTsp.value / 2).toFixed(2);
+//     }
+// }
+
+// function steviaConvPackets(val) {
+//     with(document.conv) {
+	    
+// 	    // Stevia to Sugar Conversion
+// 	    sugarCups.value = (steviaPackets.value / 24).toFixed(2);
+// 	    sugarTbsp.value = (steviaPackets.value / 1.5).toFixed(2);
+// 	    sugarTsp.value = (steviaPackets.value * 2).toFixed(2);
+		
+// 		// Basic Conversions
+// 		steviaCups.value = (steviaPackets.value / 24 / 8).toFixed(2);
+// 		steviaTbsp.value = (steviaPackets.value / 12).toFixed(2);
+// 		steviaTsp.value = (steviaPackets.value / 4).toFixed(2);
+// 		steviaDrops.value = (steviaPackets.value * 8).toFixed(0);
+// 		steviaLiquidTsp.value = (steviaPackets.value * 8 / 96).toFixed(2);
+// 		sugarLeafCups.value = (steviaPackets.value * 0.013875).toFixed(2);
+// 		sugarLeafTbsp.value = (steviaPackets.value * 0.2222083333).toFixed(2);
+// 		sugarLeafTsp.value = (steviaPackets.value * 0.6666666667).toFixed(2);
+// 		steviaExtractTsp.value = (steviaPackets.value / 96).toFixed(2);
+		
+// 		// Better Than Sugar User Conversions
+// 		btsCups.value = (steviaPackets.value / 24).toFixed(2);
+// 		btsTbsp.value = (steviaPackets.value / 1.5).toFixed(2);
+// 		btsTsp.value = (steviaPackets.value * 2).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Powder User Conversions
+// 		orangicpowderCups.value = (steviaPackets.value / 24).toFixed(2);
+// 		orangicpowderTbsp.value = (steviaPackets.value / 1.5).toFixed(2);
+// 		orangicpowderTsp.value = (steviaPackets.value * 2).toFixed(2);
+// 		orangicpowderPkt.value = (steviaPackets.value * 2).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (steviaPackets.value * 2).toFixed(2);
+//         //organicLiquidDrops.value = (steviaPackets.value * .4).toFixed(2);
+//       	orangicliquidCups.value = (steviaPackets.value / 192).toFixed(2);
+//       	orangicliquidTbsp.value = (steviaPackets.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (steviaPackets.value / 2).toFixed(2);
+//     }       
+// }
+
+// function steviaConvLiquidTsp(val) {
+//     with(document.conv) {
+	    
+// 	    // Stevia to Sugar Conversion
+// 	    sugarCups.value = (steviaLiquidTsp.value / 6 / 4 / 8 * 96).toFixed(2);
+// 		sugarTsp.value = ((steviaLiquidTsp.value * 8) / 4 / 8 * 96).toFixed(2);
+// 		sugarTbsp.value = (steviaLiquidTsp.value / .125 / 3 / 4 / 8 * 96).toFixed(2);
+		
+// 		// Basic Conversions
+// 		steviaCups.value = (steviaLiquidTsp.value / 24 / 8 / 8 * 96).toFixed(2);
+// 		steviaTbsp.value = (steviaLiquidTsp.value / 3 / 4 / 8 * 96).toFixed(2);
+// 		steviaTsp.value = (steviaLiquidTsp.value / 4 / 8 * 96).toFixed(2);
+// // 		steviaPackets.value = (steviaLiquidTsp.value / 8 * 96).toFixed(2);
+//  		steviaDrops.value = (steviaLiquidTsp.value * 96).toFixed(0);
+// // 		sugarLeafCups.value = (steviaLiquidTsp.value * 0.1665).toFixed(2);
+// // 		sugarLeafTbsp.value = (steviaLiquidTsp.value * 2.6665).toFixed(2);
+// // 		sugarLeafTsp.value = (steviaLiquidTsp.value * 8).toFixed(2);
+//  		steviaExtractTsp.value = (steviaLiquidTsp.value / 8).toFixed(2);
+		
+// 		// Better Than Sugar User Conversions
+// 	    btsCups.value = (steviaLiquidTsp.value / 6 / 4 / 8 * 96).toFixed(2);
+// 		btsTbsp.value = (steviaLiquidTsp.value / .125 / 3 / 4 / 8 * 96).toFixed(2);
+// 		btsTsp.value = ((steviaLiquidTsp.value * 8) / 4 / 8 * 96).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Powder User Conversions
+// 		orangicpowderCups.value = (steviaLiquidTsp.value / 6 / 4 / 8 * 96).toFixed(2);
+// 		orangicpowderTbsp.value = (steviaLiquidTsp.value / .125 / 3 / 4 / 8 * 96).toFixed(2);
+// 		orangicpowderTsp.value = ((steviaLiquidTsp.value * 8) / 4 / 8 * 96).toFixed(2);
+// 		orangicpowderPkt.value = ((steviaLiquidTsp.value * 8) / 4 / 8 * 96).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (((steviaLiquidTsp * 8) / 4 / 8 * 96)).toFixed(2);
+//         //organicLiquidDrops.value = (((steviaLiquidTsp.value *  8) / 4 / 8 * 96)/5).toFixed(2);
+//       	orangicliquidCups.value = (steviaLiquidTsp.value / 192).toFixed(2);
+//       	orangicliquidTbsp.value = (steviaLiquidTsp.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (steviaLiquidTsp.value / 2).toFixed(2);
+//     }       
+// }
+
+// function steviaConvDrops(val) {
+//     with(document.conv) {
+	    
+// 	    // Stevia to Sugar Conversion
+// 		sugarTsp.value = ((steviaDrops.value * 8) / 4 / 8).toFixed(2);
+// 		sugarTbsp.value = (steviaDrops.value / .125 / 3 / 4 / 8).toFixed(2);
+// 		sugarCups.value = (steviaDrops.value / 6 / 4 / 8).toFixed(2);
+		
+// 		// Basic Conversions
+// 		steviaPackets.value = (steviaDrops.value / 8).toFixed(2);
+// 		steviaTsp.value = (steviaDrops.value / 4 / 8).toFixed(2);
+// 		steviaTbsp.value = (steviaDrops.value / 3 / 4 / 8).toFixed(2);
+// 		steviaCups.value = (steviaDrops.value / 24 / 8 / 8).toFixed(2);
+// 		steviaLiquidTsp.value = (steviaDrops.value / 96).toFixed(2);
+// 		sugarLeafCups.value = (steviaDrops.value * 0.001734375).toFixed(2);
+// 		sugarLeafTbsp.value = (steviaDrops.value * 0.02777604167).toFixed(2);
+// 		sugarLeafTsp.value = (steviaDrops.value * 0.08333333333).toFixed(2);
+// 		steviaExtractTsp.value = (steviaDrops.value / 768).toFixed(2);
+		
+// 		// Better Than Sugar User Conversions
+// 		btsCups.value = (steviaDrops.value / 6 / 4 / 8).toFixed(2);
+// 		btsTbsp.value = (steviaDrops.value / .125 / 3 / 4 / 8).toFixed(2);
+// 		btsTsp.value = ((steviaDrops.value * 8) / 4 / 8).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Powder User Conversions
+// 		orangicpowderCups.value = (steviaDrops.value / 6 / 4 / 8).toFixed(2);
+// 		orangicpowderTbsp.value = (steviaDrops.value / .125 / 3 / 4 / 8).toFixed(2);
+// 		orangicpowderTsp.value = ((steviaDrops.value * 8) / 4 / 8).toFixed(2);
+// 		orangicpowderPkt.value = ((steviaDrops.value * 8) / 4 / 8).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (((steviaDrops.value * 8) / 4 / 8)).toFixed(2);
+//        // organicLiquidDrops.value = (((steviaDrops.value * 8) / 4 / 8)/5).toFixed(2);
+//       	orangicliquidCups.value = (steviaDrops.value / 192).toFixed(2);	
+//       orangicliquidTbsp.value = (steviaDrops.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (steviaDrops.value / 2).toFixed(2);
+//     }       
+// }
+
+// function steviaConvSugarLeafCups(val) {
+//     with(document.conv) {
+	    
+// 	    // Stevia to Sugar Conversion
+// 		sugarCups.value = (sugarLeafCups.value * 3).toFixed(2);
+// 		sugarTbsp.value = (sugarLeafCups.value * 48).toFixed(2);
+// 		sugarTsp.value = (sugarLeafCups.value * 144).toFixed(2);
+		
+// 		// Basic Conversions
+// 		steviaCups.value = (sugarLeafCups.value * 0.3753753754).toFixed(2);
+// 		steviaTbsp.value = (sugarLeafCups.value * 6).toFixed(2);
+// 		steviaTsp.value = (sugarLeafCups.value * 18).toFixed(2);
+// // 		steviaPackets.value = (sugarLeafCups.value * 72).toFixed(2);
+//  		steviaLiquidTsp.value = (sugarLeafCups.value * 6).toFixed(2);
+//  		steviaDrops.value = (sugarLeafCups.value * 576.5765766).toFixed(0);
+// // 		sugarLeafTbsp.value = (sugarLeafCups.value * 16).toFixed(2);
+// // 		sugarLeafTsp.value = (sugarLeafCups.value * 48).toFixed(2);
+//  		steviaExtractTsp.value = (sugarLeafCups.value * 0.7507507508).toFixed(2);
+		
+// 		// Better Than Sugar User Conversions
+// 		btsCups.value = (sugarLeafCups.value*3).toFixed(2);
+// 		btsTbsp.value = (sugarLeafCups.value * 48).toFixed(2);
+// 		btsTsp.value = (sugarLeafCups.value * 144).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Powder User Conversions
+// 		orangicpowderCups.value = (sugarLeafCups.value*3).toFixed(2);
+// 		orangicpowderTbsp.value = (sugarLeafCups.value * 48).toFixed(2);
+// 		orangicpowderTsp.value = (sugarLeafCups.value * 144).toFixed(2);
+// 		orangicpowderPkt.value = (sugarLeafCups.value * 144).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (sugarLeafCups.value * 144).toFixed(2);
+//        // organicLiquidDrops.value = (sugarLeafCups.value* 28.8).toFixed(2);
+//       	orangicliquidCups.value = (sugarLeafCups.value / 192).toFixed(2);
+//       orangicliquidTbsp.value = (sugarLeafCups.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (sugarLeafCups.value / 2).toFixed(2);
+//     }       
+// }
+
+// function steviaConvSugarLeafTbsp(val) {
+//     with(document.conv) {
+	    
+// 	    // Stevia to Sugar Conversion
+// 		sugarCups.value = (sugarLeafTbsp.value * 0.1875117195).toFixed(2);
+// 		sugarTbsp.value = (sugarLeafTbsp.value * 0.1875117195 * 16).toFixed(2);
+// 		sugarTsp.value = (sugarLeafTbsp.value * 0.1875117195 * 48).toFixed(2);
+		
+// 		// Basic Conversions
+// 		steviaCups.value = (sugarLeafTbsp.value * 0.02343896494).toFixed(2);
+// 		steviaTbsp.value = (sugarLeafTbsp.value * 0.375023439).toFixed(2);
+// 		steviaTsp.value = (sugarLeafTbsp.value * 1.125070317).toFixed(2);
+// // 		steviaPackets.value = (sugarLeafTbsp.value * 4.500281268).toFixed(2);
+//  		steviaLiquidTsp.value = (sugarLeafTbsp.value * 0.375023439).toFixed(2);
+//  		steviaDrops.value = (sugarLeafTbsp.value * 0.375023439 * 96).toFixed(0);
+// // 		sugarLeafCups.value = (sugarLeafTbsp.value * 0.06244140259).toFixed(2);
+// // 		sugarLeafTsp.value = (sugarLeafTbsp.value * 3.000187512).toFixed(2);
+//  		steviaExtractTsp.value = (sugarLeafTbsp.value * 0.04687792987).toFixed(2);
+		
+// 		// Better Than Sugar User Conversions
+// 		btsCups.value = (sugarLeafTbsp.value * 0.1875117195).toFixed(2);
+// 		btsTbsp.value = (sugarLeafTbsp.value * 0.1875117195 * 16).toFixed(2);
+// 		btsTsp.value = (sugarLeafTbsp.value * 0.1875117195 * 48).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Powder User Conversions
+// 		orangicpowderCups.value = (sugarLeafTbsp.value * 0.1875117195).toFixed(2);
+// 		orangicpowderTbsp.value = (sugarLeafTbsp.value * 0.1875117195 * 16).toFixed(2);
+// 		orangicpowderTsp.value = (sugarLeafTbsp.value * 0.1875117195 * 48).toFixed(2);
+// 		orangicpowderPkt.value = (sugarLeafTbsp.value * 0.1875117195 * 48).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = ((sugarLeafTbsp.value * 0.1875117195 * 48)).toFixed(2);
+//        // organicLiquidDrops.value = ((sugarLeafTbsp.value * 0.1875117195 * 48) / 5).toFixed(2);
+//       	orangicliquidCups.value = (sugarLeafTbsp.value / 192).toFixed(2);
+//       orangicliquidTbsp.value = (sugarLeafTbsp.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (sugarLeafTbsp.value / 2).toFixed(2);
+//     }       
+// }
+
+// function steviaConvSugarLeafTsp(val) {
+//     with(document.conv) {
+	    
+// 	    // Stevia to Sugar Conversion
+// 		sugarCups.value = (sugarLeafTsp.value / 16).toFixed(2);
+// 		sugarTbsp.value = (sugarLeafTsp.value / 1).toFixed(2);
+// 		sugarTsp.value = (sugarLeafTsp.value * 3).toFixed(2);
+		
+// 		// Basic Conversions
+// 		steviaCups.value = (sugarLeafTsp.value * 0.0078125).toFixed(2);
+// 		steviaTbsp.value = (sugarLeafTsp.value * 0.125).toFixed(2);
+// 		steviaTsp.value = (sugarLeafTsp.value * 0.375).toFixed(2);
+// // 		steviaPackets.value = (sugarLeafTsp.value * 1.5).toFixed(2);
+//  		steviaLiquidTsp.value = (sugarLeafTsp.value / 8).toFixed(2);
+//  		steviaDrops.value = (sugarLeafTsp.value * 12).toFixed(0);
+// // 		sugarLeafCups.value = (sugarLeafTsp.value * 0.0208125).toFixed(2);
+// // 		sugarLeafTbsp.value = (sugarLeafTsp.value * 0.3333125).toFixed(2);
+//  		steviaExtractTsp.value = (sugarLeafTsp.value / 64).toFixed(2);
+		
+// 		// Better Than Sugar User Conversions
+// 		btsCups.value = (sugarLeafTsp.value / 16).toFixed(2);
+// 		btsTbsp.value = (sugarLeafTsp.value /1).toFixed(2);
+// 		btsTsp.value = (sugarLeafTsp.value * 3).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Powder User Conversions
+// 		orangicpowderCups.value = (sugarLeafTsp.value / 16).toFixed(2);
+// 		orangicpowderTbsp.value = (sugarLeafTsp.value /1).toFixed(2);
+// 		orangicpowderTsp.value = (sugarLeafTsp.value * 3).toFixed(2);
+// 		orangicpowderPkt.value = (sugarLeafTsp.value * 3).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (sugarLeafTsp.value * 3).toFixed(2);
+//        // organicLiquidDrops.value = (sugarLeafTsp.value * .6).toFixed(2);
+//       	orangicliquidCups.value = (sugarLeafTsp.value / 192).toFixed(2);
+//       orangicliquidTbsp.value = (sugarLeafTsp.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (sugarLeafTsp.value / 2).toFixed(2);
+//     }       
+// }
+
+
+// function steviaConvExtractTsp(val) {
+//     with(document.conv) {
+	    
+// 	    // Stevia to Sugar Conversion
+// 		sugarCups.value = (steviaExtractTsp.value * 4).toFixed(2);
+// 		sugarTbsp.value = (steviaExtractTsp.value * 64).toFixed(2);
+// 		sugarTsp.value = (steviaExtractTsp.value * 192).toFixed(2);
+
+		
+// 		// Basic Conversions
+// 		steviaCups.value = (steviaExtractTsp.value / 2).toFixed(2);
+// 		steviaTbsp.value = (steviaExtractTsp.value * 8).toFixed(2);
+// 		steviaTsp.value = (steviaExtractTsp.value * 24).toFixed(2);
+// // 		steviaPackets.value = (steviaExtractTsp.value * 96).toFixed(2);
+//  		steviaLiquidTsp.value = (steviaExtractTsp.value * 8).toFixed(2);
+//  		steviaDrops.value = (steviaExtractTsp.value * 768).toFixed(2);
+// // 		sugarLeafCups.value = (steviaExtractTsp.value * 1.332).toFixed(2);
+// // 		sugarLeafTbsp.value = (steviaExtractTsp.value * 21.332).toFixed(2);
+// // 		sugarLeafTsp.value = (steviaExtractTsp.value * 64).toFixed(2);
+		
+// 		// Better Than Sugar User Conversions
+// 		btsCups.value = (steviaExtractTsp.value * 4).toFixed(2);
+// 		btsTbsp.value = (steviaExtractTsp.value * 64).toFixed(2);
+// 		btsTsp.value = (steviaExtractTsp.value * 192).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Powder User Conversions
+// 		orangicpowderCups.value = (steviaExtractTsp.value * 4).toFixed(2);
+// 		orangicpowderTbsp.value = (steviaExtractTsp.value * 64).toFixed(2);
+// 		orangicpowderTsp.value = (steviaExtractTsp.value * 192).toFixed(2);
+// 		orangicpowderPkt.value = (steviaExtractTsp.value * 192).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (steviaExtractTsp * 192).toFixed(2);
+//         //organicLiquidDrops.value = (steviaExtractTsp.value *  38.4).toFixed(2);
+//       	orangicliquidCups.value = (steviaExtractTsp.value / 192).toFixed(2);
+//       orangicliquidTbsp.value = (steviaExtractTsp.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (steviaExtractTsp.value / 2).toFixed(2);
+//     }       
+// }
+// function btsConvCups(val) {
+//     with(document.conv) {
+	    
+//         // Stevia to Sugar Conversion
+//         sugarCups.value = (btsCups.value * 1).toFixed(2);
+//         sugarTbsp.value = (btsCups.value * 16).toFixed(2);
+//         sugarTsp.value = (btsCups.value * 48).toFixed(2);
+
+		
+//         // Basic Conversions
+//         steviaCups.value = (btsCups.value * .125).toFixed(2);
+//         steviaTbsp.value = (btsCups.value * 2).toFixed(2);
+//         steviaTsp.value = (btsCups.value * 1).toFixed(2);
+// //         steviaPackets.value = (btsCups.value * 6 * 4).toFixed(2);
+//          steviaLiquidTsp.value = (btsCups.value * 6 * 4 * 8).toFixed(2);
+//          steviaDrops.value = (btsCups.value * 3 * 48).toFixed(2);
+// //         sugarLeafCups.value = (btsCups.value / 3).toFixed(2);
+// //         sugarLeafTbsp.value = (btsCups.value / 3 * 16).toFixed(2);
+// //         sugarLeafTsp.value = (btsCups.value / 3 * 48).toFixed(2);
+//          steviaExtractTsp.value = (btsCups.value / 4).toFixed(2);
+		
+//         // Better Than Sugar User Conversions
+//         btsTbsp.value = (btsCups.value * 16).toFixed(2);
+//         btsTsp.value = (btsCups.value * 48).toFixed(2);
+		
+//         // Amount of Organic Monk Fruit Powder User Conversions
+//         orangicpowderCups.value = (btsCups.value * 1).toFixed(2);
+//         orangicpowderTbsp.value = (btsCups.value * 16).toFixed(2);
+//         orangicpowderTsp.value = (btsCups.value * 48).toFixed(2);
+//         orangicpowderPkt.value = (btsCups.value * 48).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (btsCups.value * 48).toFixed(2);
+//        // organicLiquidDrops.value = (btsCups.value * 9.6).toFixed(2);
+//       	orangicliquidCups.value = (btsCups.value / 192).toFixed(2);
+//       orangicliquidTbsp.value = (btsCups.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (btsCups.value / 2).toFixed(2);
+//     }       
+// }
+// function btsConvTbsp(val) {
+//     with(document.conv) {
+	    
+//         // Stevia to Sugar Conversion
+//         sugarCups.value = (btsTbsp.value * .0625).toFixed(2);
+//         sugarTbsp.value = (btsTbsp.value * 1).toFixed(2);
+//         sugarTsp.value = (btsTbsp.value * 3).toFixed(2);
+
+		
+//         // Basic Conversions
+//         steviaCups.value = (btsTbsp.value * .125 * .0625).toFixed(2);
+//         steviaTbsp.value = (btsTbsp.value * .125).toFixed(2);
+//         steviaTsp.value = (btsTbsp.value * .125 * 3).toFixed(2);
+// //         steviaPackets.value = (btsTbsp.value * .125 * 3 * 4).toFixed(2);
+//          steviaLiquidTsp.value = (btsTbsp.value * .125 * 3 * 4 * 8 / 96).toFixed(2);
+//          steviaDrops.value = (btsTbsp.value * .125 * 3 * 5 * 8).toFixed(2);
+// //         sugarLeafCups.value = (btsTbsp.value / 16 / 3).toFixed(2);
+// //         sugarLeafTbsp.value = (btsTbsp.value  / 3).toFixed(2);
+// //         sugarLeafTsp.value = (btsTbsp.value / 1).toFixed(2);
+//          steviaExtractTsp.value = (btsTbsp.value  / 64).toFixed(2);
+		
+//         // Better Than Sugar User Conversions
+//         btsCups.value = (btsTbsp.value * .0625).toFixed(2);
+//         btsTsp.value = (btsTbsp.value * 3).toFixed(2);
+		
+//         // Amount of Organic Monk Fruit Powder User Conversions
+//         orangicpowderCups.value = (btsTbsp.value * .0625).toFixed(2);
+//         orangicpowderTbsp.value = (btsTbsp.value * 1).toFixed(2);
+//         orangicpowderTsp.value = (btsTbsp.value * 3).toFixed(2);
+//         orangicpowderPkt.value = (btsTbsp.value * 3).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (btsTbsp.value * 3).toFixed(2);
+//        // organicLiquidDrops.value = (btsTbsp.value * .6).toFixed(2);
+//       	orangicliquidCups.value = (btsTbsp.value / 192).toFixed(2);
+//       orangicliquidTbsp.value = (btsTbsp.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (btsTbsp.value / 2).toFixed(2);
+//     }       
+// }
+// function btsConvTsp(val) {
+//     with(document.conv) {
+	    
+//         // Stevia to Sugar Conversion
+//         sugarCups.value = (btsTsp.value / 48).toFixed(2);
+//         sugarTbsp.value = (btsTsp.value / 3).toFixed(2);
+//         sugarTsp.value = (btsTsp.value * 1).toFixed(2);
+
+		
+//         // Basic Conversions
+//         steviaCups.value = (btsTsp.value / 384).toFixed(2);
+//         steviaTbsp.value = (btsTsp.value / 24).toFixed(2);
+//         steviaTsp.value = (btsTsp.value / 8).toFixed(2);
+// //         steviaPackets.value = ((btsTsp.value / 8) *4).toFixed(2);
+//          steviaLiquidTsp.value = ((btsTsp.value / 8) * 4 * 8 / 96).toFixed(2);
+//          steviaDrops.value = ((btsTsp.value / 8) * 5 * 8).toFixed(2);
+// //         sugarLeafCups.value = (btsTsp.value /  16 / 9).toFixed(2);
+// //         sugarLeafTbsp.value = (btsTsp.value  / 9).toFixed(2);
+// //         sugarLeafTsp.value = (btsTsp / 3).toFixed(2);
+//          steviaExtractTsp.value = (btsTsp.value / 192).toFixed(2);
+		
+//         // Better Than Sugar User Conversions
+//         btsCups.value = (btsTsp.value / 48).toFixed(2);
+//         btsTbsp.value = (btsTsp.value / 3).toFixed(2);
+		
+//         // Amount of Organic Monk Fruit Powder User Conversions
+//         orangicpowderCups.value = (btsTsp.value / 48).toFixed(2);
+//         orangicpowderTbsp.value = (btsTsp.value / 3).toFixed(2);
+//         orangicpowderTsp.value = (btsTsp.value * 1).toFixed(2);
+//         orangicpowderPkt.value = (btsTsp.value * 1).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (btsTsp.value * 1).toFixed(2);
+//        // organicLiquidDrops.value = (btsTsp.value / 5).toFixed(2);
+//       	orangicliquidCups.value = (btsTsp.value / 192).toFixed(2);
+//       orangicliquidTbsp.value = (btsTsp.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (btsTsp.value / 2).toFixed(2);
+//     }       
+// }
+
+// function orangicpowderConvCups(val) {
+//     with(document.conv) {
+	    
+//         // Stevia to Sugar Conversion
+//         sugarCups.value = (orangicpowderCups.value * 1).toFixed(2);
+//         sugarTbsp.value = (orangicpowderCups.value * 16).toFixed(2);
+//         sugarTsp.value = (orangicpowderCups.value * 48).toFixed(2);
+
+//         // Basic Conversions
+//         steviaCups.value = (orangicpowderCups.value * .125).toFixed(2);
+//         steviaTbsp.value = (orangicpowderCups.value * 2).toFixed(2);
+//         steviaTsp.value = (orangicpowderCups.value * 1).toFixed(2);
+// //         steviaPackets.value = (orangicpowderCups.value * 6 * 4).toFixed(2);
+//          steviaLiquidTsp.value = (orangicpowderCups.value * 6 * 4 * 8).toFixed(2);
+//          steviaDrops.value = (orangicpowderCups.value * 3 * 48).toFixed(2);
+// //         sugarLeafCups.value = (orangicpowderCups.value / 3).toFixed(2);
+// //         sugarLeafTbsp.value = (orangicpowderCups.value / 3 * 16).toFixed(2);
+// //         sugarLeafTsp.value = (orangicpowderCups.value / 3 * 48).toFixed(2);
+//         steviaExtractTsp.value = (orangicpowderCups.value / 4).toFixed(2);
+		
+//         // Better Than Sugar User Conversions
+//         btsCups.value = (orangicpowderCups.value * 1).toFixed(2);
+//         btsTbsp.value = (orangicpowderCups.value * 16).toFixed(2);
+//         btsTsp.value = (orangicpowderCups.value * 48).toFixed(2);
+		
+//         // Amount of Organic Monk Fruit Powder User Conversions
+//         orangicpowderTbsp.value = (orangicpowderCups.value * 16).toFixed(2);
+//         orangicpowderTsp.value = (orangicpowderCups.value * 48).toFixed(2);
+//         orangicpowderPkt.value = (orangicpowderCups.value * 48).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (orangicpowderCups.value * 48).toFixed(2);
+//        // organicLiquidDrops.value = (orangicpowderCups.value * 9.6).toFixed(2);
+//         orangicliquidCups.value = (orangicpowderCups.value / 192).toFixed(2);
+//       orangicliquidTbsp.value = (orangicpowderCups.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (orangicpowderCups.value / 2).toFixed(2);
+//     }
+// }
+// function orangicpowderConvTbsp(val) {
+//     with(document.conv) {
+	    
+//         // Stevia to Sugar Conversion
+//         sugarCups.value = (orangicpowderTbsp.value * .0625).toFixed(2);
+//         sugarTbsp.value = (orangicpowderTbsp.value * 1).toFixed(2);
+//         sugarTsp.value = (orangicpowderTbsp.value * 3).toFixed(2);
+
+//         // Basic Conversions
+//         steviaCups.value = (orangicpowderTbsp.value * .125 * .0625).toFixed(2);
+//         steviaTbsp.value = (orangicpowderTbsp.value * .125).toFixed(2);
+//         steviaTsp.value = (orangicpowderTbsp.value * .125 * 3).toFixed(2);
+// //         steviaPackets.value = (orangicpowderTbsp.value * .125 * 3 * 4).toFixed(2);
+//          steviaLiquidTsp.value = (orangicpowderTbsp.value * .125 * 3 * 4 * 8 / 96).toFixed(2);
+//          steviaDrops.value = (orangicpowderTbsp.value * .125 * 3 * 5 * 8).toFixed(2);
+// //         sugarLeafCups.value = (orangicpowderTbsp.value / 16 / 3).toFixed(2);
+// //         sugarLeafTbsp.value = (orangicpowderTbsp.value  / 3).toFixed(2);
+// //         sugarLeafTsp.value = (orangicpowderTbsp.value / 1).toFixed(2);
+//          steviaExtractTsp.value = (orangicpowderTbsp.value  / 64).toFixed(2);
+		
+//         // Better Than Sugar User Conversions
+//         btsCups.value = (orangicpowderTbsp.value * .0625).toFixed(2);
+//         btsTbsp.value = (orangicpowderTbsp.value * 1).toFixed(2);
+//         btsTsp.value = (orangicpowderTbsp.value * 3).toFixed(2);
+		
+//         // Amount of Organic Monk Fruit Powder User Conversions
+//         orangicpowderCups.value = (orangicpowderTbsp.value * .0625).toFixed(2);
+//         orangicpowderTsp.value = (orangicpowderTbsp.value * 3).toFixed(2);
+//         orangicpowderPkt.value = (orangicpowderTbsp.value * 3).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (orangicpowderTbsp.value * 3).toFixed(2);
+//        // organicLiquidDrops.value = (orangicpowderTbsp.value * .6).toFixed(2);
+//         orangicliquidCups.value = (orangicpowderTbsp.value / 192).toFixed(2);
+//       orangicliquidTbsp.value = (orangicpowderTbsp.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (orangicpowderTbsp.value / 2).toFixed(2);
+//     }
+// }
+// function orangicpowderConvTsp(val) {
+//     with(document.conv) {
+	    
+//         // Stevia to Sugar Conversion
+//         sugarCups.value = (orangicpowderTsp.value / 48).toFixed(2);
+//         sugarTbsp.value = (orangicpowderTsp.value / 3).toFixed(2);
+//         sugarTsp.value = (orangicpowderTsp.value * 1).toFixed(2);
+
+//         // Basic Conversions
+//         steviaCups.value = (orangicpowderTsp.value / 384).toFixed(2);
+//         steviaTbsp.value = (orangicpowderTsp.value / 24).toFixed(2);
+//         steviaTsp.value = (orangicpowderTsp.value / 8).toFixed(2);
+// //         steviaPackets.value = ((orangicpowderTsp.value / 8) *4).toFixed(2);
+//          steviaLiquidTsp.value = ((orangicpowderTsp.value / 8) * 4 * 8 / 96).toFixed(2);
+//          steviaDrops.value = ((orangicpowderTsp.value / 8) * 5 * 8).toFixed(2);
+// //         sugarLeafCups.value = (orangicpowderTsp.value /  16 / 9).toFixed(2);
+// //         sugarLeafTbsp.value = (orangicpowderTsp.value  / 9).toFixed(2);
+// //         sugarLeafTsp.value = (orangicpowderTsp / 3).toFixed(2);
+//          steviaExtractTsp.value = (orangicpowderTsp.value / 192).toFixed(2);
+		
+//         // Better Than Sugar User Conversions
+//         btsCups.value = (orangicpowderTsp.value / 48).toFixed(2);
+//         btsTbsp.value = (orangicpowderTsp.value / 3).toFixed(2);
+//         btsTsp.value = (orangicpowderTsp.value * 1).toFixed(2);
+		
+//         // Amount of Organic Monk Fruit Powder User Conversions
+//         orangicpowderCups.value = (orangicpowderTsp.value / 48).toFixed(2);
+//         orangicpowderTbsp.value = (orangicpowderTsp.value / 3).toFixed(2);
+//         orangicpowderPkt.value = (orangicpowderTsp.value * 1).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (orangicpowderTsp.value * 1).toFixed(2);
+//        // organicLiquidDrops.value = (orangicpowderTsp.value / 5).toFixed(2);
+//       	orangicliquidCups.value = (orangicpowderTsp.value / 192).toFixed(2);
+//       orangicliquidTbsp.value = (orangicpowderTsp.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (orangicpowderTsp.value / 2).toFixed(2);
+//     }
+// }
+// function orangicpowderConvPkt(val) {
+//     with(document.conv) {
+	    
+//         // Stevia to Sugar Conversion
+//         sugarCups.value = (orangicpowderPkt.value / 48).toFixed(2);
+//         sugarTbsp.value = (orangicpowderPkt.value / 3).toFixed(2);
+//         sugarTsp.value = (orangicpowderPkt.value * 1).toFixed(2);
+
+//         // Basic Conversions
+//         steviaCups.value = (orangicpowderPkt.value / 384).toFixed(2);
+//         steviaTbsp.value = (orangicpowderPkt.value / 24).toFixed(2);
+//         steviaTsp.value = (orangicpowderPkt.value / 8).toFixed(2);
+// //         steviaPackets.value = ((orangicpowderPkt.value / 8) *4).toFixed(2);
+//          steviaLiquidTsp.value = ((orangicpowderPkt.value / 8) * 4 * 8 / 96).toFixed(2);
+//          steviaDrops.value = ((orangicpowderPkt.value / 8) * 5 * 8).toFixed(2);
+// //         sugarLeafCups.value = (orangicpowderPkt.value /  16 / 9).toFixed(2);
+// //         sugarLeafTbsp.value = (orangicpowderPkt.value  / 9).toFixed(2);
+// //         sugarLeafTsp.value = (orangicpowderPkt.value / 3).toFixed(2);
+//         steviaExtractTsp.value = (orangicpowderPkt.value / 192).toFixed(2);
+		
+//         // Better Than Sugar User Conversions
+//         btsCups.value = (orangicpowderPkt.value / 48).toFixed(2);
+//         btsTbsp.value = (orangicpowderPkt.value / 3).toFixed(2);
+//         btsTsp.value = (orangicpowderPkt.value * 1).toFixed(2);
+		
+//         // Amount of Organic Monk Fruit Powder User Conversions
+//         orangicpowderCups.value = (orangicpowderPkt.value / 48).toFixed(2);
+//         orangicpowderTbsp.value = (orangicpowderPkt.value / 3).toFixed(2);
+//         orangicpowderTsp.value = (orangicpowderPkt.value * 1).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (orangicpowderPkt/value * 1).toFixed(2);
+//        // organicLiquidDrops.value = (orangicpowderPkt.value / 5).toFixed(2);
+//       	orangicliquidCups.value = (orangicpowderPkt.value / 192).toFixed(2);
+//       orangicliquidTbsp.value = (orangicpowderPkt.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (orangicliquidPkt.value / 2).toFixed(2);
+//     }
+// }
+  
+//   function orangicliquidConvCups(val) {
+//     with(document.conv) {
+	    
+//         // Stevia to Sugar Conversion
+//         sugarCups.value = (orangicliquidCups.value * 1).toFixed(2);
+//         sugarTbsp.value = (orangicliquidCups.value * 16).toFixed(2);
+//         sugarTsp.value = (orangicliquidCups.value * 48).toFixed(2);
+
+//         // Basic Conversions
+//         steviaCups.value = (orangicliquidCups.value * .125).toFixed(2);
+//         steviaTbsp.value = (orangicliquidCups.value * 2).toFixed(2);
+//         steviaTsp.value = (orangicliquidCups.value * 1).toFixed(2);
+// //         steviaPackets.value = (orangicpowderCups.value * 6 * 4).toFixed(2);
+//          steviaLiquidTsp.value = (orangicliquidCups.value * 6 * 4 * 8).toFixed(2);
+//          steviaDrops.value = (orangicliquidCups.value * 3 * 48).toFixed(2);
+// //         sugarLeafCups.value = (orangicpowderCups.value / 3).toFixed(2);
+// //         sugarLeafTbsp.value = (orangicpowderCups.value / 3 * 16).toFixed(2);
+// //         sugarLeafTsp.value = (orangicpowderCups.value / 3 * 48).toFixed(2);
+//         steviaExtractTsp.value = (orangicliquidCups.value / 4).toFixed(2);
+		
+//         // Better Than Sugar User Conversions
+//         btsCups.value = (orangicliquidCups.value * 1).toFixed(2);
+//         btsTbsp.value = (orangicliquidCups.value * 16).toFixed(2);
+//         btsTsp.value = (orangicliquidCups.value * 48).toFixed(2);
+		
+//         // Amount of Organic Monk Fruit Powder User Conversions
+//         orangicpowderTbsp.value = (orangicliquidCups.value * 16).toFixed(2);
+//         orangicpowderTsp.value = (orangicliquidCups.value * 48).toFixed(2);
+//         orangicpowderPkt.value = (orangicliquidCups.value * 48).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (orangicliquidCups.value * 48).toFixed(2);
+//        // organicLiquidDrops.value = (orangicliquidCups.value * 9.6).toFixed(2);
+//       	orangicliquidCups.value = (orangicliquidCups.value / 192).toFixed(2);
+//       	orangicliquidTbsp.value = (orangicliquidCups.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (orangicliquidCups.value / 2).toFixed(2);
+//     }
+// }
+  
+// function orangicliquidConvTbsp(val) {
+	    
+//     // Stevia to Sugar Conversion
+//     sugarCups.value = (orangicliquidTbsp.value / 48).toFixed(2);
+//     sugarTbsp.value = (orangicliquidTbsp.value / 3).toFixed(2);
+//     sugarTsp.value = (orangicliquidTbsp.value * 1).toFixed(2);
+
+//     // Basic Conversions
+//     steviaCups.value = (orangicliquidTbsp.value / 384).toFixed(2);
+//     steviaTbsp.value = (orangicliquidTbsp.value / 24).toFixed(2);
+//     steviaTsp.value = (orangicliquidTbsp.value / 8).toFixed(2);
+// //     steviaPackets.value = ((orangicliquidTsp.value / 8) *4).toFixed(2);
+//      steviaLiquidTsp.value = ((orangicliquidTbsp.value / 8) * 4 * 8 / 96).toFixed(2);
+//      steviaDrops.value = ((orangicliquidTbsp.value / 8) * 5 * 8).toFixed(2);
+// //     sugarLeafCups.value = (orangicliquidTsp.value /  16 / 9).toFixed(2);
+// //     sugarLeafTbsp.value = (orangicliquidTsp.value  / 9).toFixed(2);
+// //     sugarLeafTsp.value = (orangicliquidTsp.value / 3).toFixed(2);
+//      steviaExtractTsp.value = (orangicliquidTbsp.value / 192).toFixed(2);
+		
+//     // Better Than Sugar User Conversions
+//     btsCups.value = (orangicliquidTbsp.value / 48).toFixed(2);
+//     btsTbsp.value = (orangicliquidTbsp.value / 3).toFixed(2);
+//     btsTsp.value = (orangicliquidTbsp.value * 1).toFixed(2);
+		
+//     // Amount of Organic Monk Fruit Powder User Conversions
+//     orangicpowderCups.value = (orangicliquidTbsp.value / 48).toFixed(2);
+//     orangicpowderTbsp.value = (orangicliquidTbsp.value / 3).toFixed(2);
+//     orangicpowderTsp.value = (orangicliquidTbsp.value * 1).toFixed(2);
+//     orangicpowderPkt.value = (orangicliquidTbsp.value * 1).toFixed(2);
+		
+//     // AAmount of Organic Monk Fruit Liquid User Conversions
+//    // organicLiquidDrops.value = (orangicliquidTbsp.value / 5).toFixed(2);
+//     orangicliquidCups.value = (orangicliquidTbsp.value / 192).toFixed(2);
+//     orangicliquidTbsp.value = (orangicliquidTbsp.value / 192).toFixed(2);
+// orangicliquidPkt.value = (orangicliquidTbsp.value / 2).toFixed(2);
+// }
+  
+// function orangicliquidConvPkt(val) {
+	    
+//     // Stevia to Sugar Conversion
+//     sugarCups.value = (orangicliquidPkt.value / 48).toFixed(2);
+//     sugarTbsp.value = (orangicliquidPkt.value / 3).toFixed(2);
+//     sugarTsp.value = (orangicliquidPkt.value * 1).toFixed(2);
+
+//     // Basic Conversions
+//     steviaCups.value = (orangicliquidPkt.value / 384).toFixed(2);
+//     steviaTbsp.value = (orangicliquidPkt.value / 24).toFixed(2);
+//     steviaTsp.value = (orangicliquidPkt.value / 8).toFixed(2);
+// //     steviaPackets.value = ((orangicliquidTsp.value / 8) *4).toFixed(2);
+//      steviaLiquidTsp.value = ((orangicliquidPkt.value / 8) * 4 * 8 / 96).toFixed(2);
+//      steviaDrops.value = ((orangicliquidPkt.value / 8) * 5 * 8).toFixed(2);
+// //     sugarLeafCups.value = (orangicliquidTsp.value /  16 / 9).toFixed(2);
+// //     sugarLeafTbsp.value = (orangicliquidTsp.value  / 9).toFixed(2);
+// //     sugarLeafTsp.value = (orangicliquidTsp.value / 3).toFixed(2);
+//      steviaExtractTsp.value = (orangicliquidPkt.value / 192).toFixed(2);
+		
+//     // Better Than Sugar User Conversions
+//     btsCups.value = (orangicliquidPkt.value / 48).toFixed(2);
+//     btsTbsp.value = (orangicliquidPkt.value / 3).toFixed(2);
+//     btsTsp.value = (orangicliquidPkt.value * 1).toFixed(2);
+		
+//     // Amount of Organic Monk Fruit Powder User Conversions
+//     orangicpowderCups.value = (orangicliquidPkt.value / 48).toFixed(2);
+//     orangicpowderTbsp.value = (orangicliquidPkt.value / 3).toFixed(2);
+//     orangicpowderTsp.value = (orangicliquidPkt.value * 1).toFixed(2);
+//     orangicpowderPkt.value = (orangicliquidPkt.value * 1).toFixed(2);
+		
+//     // AAmount of Organic Monk Fruit Liquid User Conversions
+//    // organicLiquidDrops.value = (orangicliquidTbsp.value / 5).toFixed(2);
+//     orangicliquidCups.value = (orangicliquidPkt.value / 192).toFixed(2);
+//     orangicliquidTbsp.value = (orangicliquidPkt.value / 192).toFixed(2);
+//   	orangicliquidPkt.value = (orangicliquidPkt.value / 2).toFixed(2);
+
+// }
+  
+  
+//   function orangicliquidConvTsp(val) {
+//     with(document.conv) {
+	    
+//         // Stevia to Sugar Conversion
+//         sugarCups.value = (orangicliquidCups.value * 1).toFixed(2);
+//         sugarTbsp.value = (orangicliquidCups.value * 16).toFixed(2);
+//         sugarTsp.value = (orangicliquidCups.value * 48).toFixed(2);
+
+//         // Basic Conversions
+//         steviaCups.value = (orangicliquidCups.value * .125).toFixed(2);
+//         steviaTbsp.value = (orangicliquidCups.value * 2).toFixed(2);
+//         steviaTsp.value = (orangicliquidCups.value * 1).toFixed(2);
+// //         steviaPackets.value = (orangicpowderCups.value * 6 * 4).toFixed(2);
+//          steviaLiquidTsp.value = (orangicliquidCups.value * 6 * 4 * 8).toFixed(2);
+//          steviaDrops.value = (orangicliquidCups.value * 3 * 48).toFixed(2);
+// //         sugarLeafCups.value = (orangicpowderCups.value / 3).toFixed(2);
+// //         sugarLeafTbsp.value = (orangicpowderCups.value / 3 * 16).toFixed(2);
+// //         sugarLeafTsp.value = (orangicpowderCups.value / 3 * 48).toFixed(2);
+//         steviaExtractTsp.value = (orangicliquidCups.value / 4).toFixed(2);
+		
+//         // Better Than Sugar User Conversions
+//         btsCups.value = (orangicliquidCups.value * 1).toFixed(2);
+//         btsTbsp.value = (orangicliquidCups.value * 16).toFixed(2);
+//         btsTsp.value = (orangicliquidCups.value * 48).toFixed(2);
+		
+//         // Amount of Organic Monk Fruit Powder User Conversions
+//         orangicpowderTbsp.value = (orangicliquidCups.value * 16).toFixed(2);
+//         orangicpowderTsp.value = (orangicliquidCups.value * 48).toFixed(2);
+//         orangicpowderPkt.value = (orangicliquidCups.value * 48).toFixed(2);
+		
+// 		// Amount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (orangicliquidCups.value * 48).toFixed(2);
+//         //organicLiquidDrops.value = (orangicliquidCups.value * 9.6).toFixed(2);
+//       	orangicliquidCups.value = (orangicliquidCups.value / 192).toFixed(2);
+//       orangicliquidTbsp.value = (orangicliquidCups.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (orangicliquidCups.value / 2).toFixed(2);
+//     }
+// }
+  
+// function orangicliquidConvDrops(val) {
+//     with(document.conv) {
+	    
+//         // Stevia to Sugar Conversion
+//         sugarCups.value = (organicLiquidDrops.value / 9.6).toFixed(2);
+//         sugarTbsp.value = (organicLiquidDrops.value / .6).toFixed(2);
+//         sugarTsp.value = (organicLiquidDrops.value / 5).toFixed(2);
+
+//         // Basic Conversions
+//         steviaCups.value = (organicLiquidDrops.value / 76.8).toFixed(2);
+//         steviaTbsp.value = (organicLiquidDrops.value / 4.8).toFixed(2);
+//         steviaTsp.value = (organicLiquidDrops.value / 1.6).toFixed(2);
+// //         steviaPackets.value = (((organicLiquidDrops.value / 8) *4) / 5).toFixed(2);
+//          steviaLiquidTsp.value = (((organicLiquidDrops.value / 8) * 4 * 8 / 96) / 5).toFixed(2);
+//          steviaDrops.value = (((organicLiquidDrops.value / 8) * 5 * 8) / 5).toFixed(2);
+// //         sugarLeafCups.value = ((organicLiquidDrops.value /  16 / 9) / 5).toFixed(2);
+// //         sugarLeafTbsp.value = (organicLiquidDrops.value  / 1.8).toFixed(2);
+// //         sugarLeafTsp.value = (organicLiquidDrops.value / .6).toFixed(2);
+//          steviaExtractTsp.value = (organicLiquidDrops.value / 38.4).toFixed(2);
+		
+//         // Better Than Sugar User Conversions
+//         btsCups.value = (organicLiquidDrops.value / 9.6).toFixed(2);
+//         btsTbsp.value = (organicLiquidDrops.value / .6).toFixed(2);
+//         btsTsp.value = (organicLiquidDrops.value  / 5).toFixed(2);
+		
+//         // Amount of Organic Monk Fruit Powder User Conversions
+//         orangicpowderCups.value = (organicLiquidDrops.value / 9.6).toFixed(2);
+//         orangicpowderTbsp.value = (organicLiquidDrops.value / .6).toFixed(2);
+//         orangicpowderTsp.value = (organicLiquidDrops.value  / 5).toFixed(2);
+//         orangicpowderPkt.value = (organicLiquidDrops.value  / 5).toFixed(2);
+		
+// 		// AAmount of Organic Monk Fruit Liquid User Conversions
+//         orangicliquidTsp.value = (organicLiquidDrops.value * .2).toFixed(2);
+//       	orangicliquidCups.value = (organicLiquidDrops.value / 192).toFixed(2);
+//       orangicliquidTbsp.value = (organicLiquidDrops.value / 192).toFixed(2);
+//       orangicliquidPkt.value = (organicLiquidDrops.value / 2).toFixed(2);
+//     }
+// }
+
+  </script>
+
+{% schema %}
+{
+  "name": "Conversion Calculator",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "No customization for this section."
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Conversion Calculator"
+    }
+  ]
+}
+{% endschema %}
+

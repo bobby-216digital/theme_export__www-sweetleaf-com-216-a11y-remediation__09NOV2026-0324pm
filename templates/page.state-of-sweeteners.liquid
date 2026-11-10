@@ -1,0 +1,250 @@
+{% comment %} State of Sweeteners page template. All CSS is scoped to #ss-report. Replace REPORT_PDF_URL (two places) with the Shopify Files URL of the report PDF. {% endcomment %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap">
+<style>
+/* Layout: single-column report, seven full-width bands alternating deep green and cream, with mustard as the one accent. Single committed look, scoped to #ss-report. */
+#ss-report {
+  --ss-forest: #223020;
+  --ss-moss: #3e6b44;
+  --ss-cream: #f6f2e7;
+  --ss-sand: #f0e6cb;
+  --ss-mustard: #ddad3d;
+  --ss-ink: #1d2a1e;
+  --ss-mute: #5c6b5c;
+  --ss-line: #d9cfb6;
+  --ss-white: #fefdf8;
+  --ss-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --ss-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ss-ink); font-family: var(--ss-body); font-size: 16px; line-height: 1.5;
+  max-width: 760px; margin: 0 auto; background: var(--ss-cream);
+}
+#ss-report * { box-sizing: border-box; }
+#ss-report h1, #ss-report h2, #ss-report h3, #ss-report p { margin: 0; }
+#ss-report .ss-band { padding-block: 44px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+#ss-report .ss-dark { background: var(--ss-forest); color: var(--ss-cream); }
+#ss-report .ss-light { background: var(--ss-cream); color: var(--ss-ink); }
+#ss-report .ss-sand { background: var(--ss-sand); color: var(--ss-ink); }
+#ss-report .ss-green { background: var(--ss-moss); color: var(--ss-cream); }
+#ss-report .ss-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ss-mustard); margin-bottom: 14px; }
+#ss-report .ss-light .ss-eyebrow, #ss-report .ss-sand .ss-eyebrow { color: var(--ss-moss); }
+#ss-report h1 { font-family: var(--ss-display); font-weight: 400; font-size: clamp(44px, 11vw, 72px); line-height: 1; text-wrap: balance; }
+#ss-report h2 { font-family: var(--ss-display); font-weight: 400; font-size: clamp(30px, 6.5vw, 40px); line-height: 1.1; text-wrap: balance; margin-bottom: 14px; }
+#ss-report .ss-lede { font-size: 18px; max-width: 52ch; opacity: 0.9; }
+#ss-report .ss-intro { max-width: 56ch; color: var(--ss-mute); margin-bottom: 26px; }
+#ss-report .ss-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(247,242,231,0.25); }
+#ss-report .ss-stat b { display: block; font-family: var(--ss-display); font-weight: 400; font-size: 34px; line-height: 1; color: var(--ss-mustard); margin-bottom: 6px; }
+#ss-report .ss-stat span { font-size: 13px; opacity: 0.85; display: block; }
+#ss-report .ss-card { background: var(--ss-white); border: 1px solid var(--ss-line); border-radius: 6px; padding: 22px; margin-bottom: 16px; }
+#ss-report .ss-big { font-family: var(--ss-display); font-size: clamp(54px, 13vw, 72px); line-height: 0.95; color: var(--ss-moss); white-space: nowrap; }
+#ss-report .ss-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; align-items: center; }
+#ss-report .ss-bar { height: 10px; border-radius: 5px; background: var(--ss-sand); overflow: hidden; display: flex; margin-top: 14px; }
+#ss-report .ss-bar i { display: block; height: 100%; }
+#ss-report .ss-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ss-mute); margin-top: 8px; }
+#ss-report .ss-key em { font-style: normal; display: inline-flex; align-items: center; gap: 6px; }
+#ss-report .ss-key em::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--c); }
+#ss-report .ss-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+#ss-report .ss-two .ss-card { margin: 0; }
+#ss-report .ss-mustard { background: var(--ss-mustard); border-color: var(--ss-mustard); color: var(--ss-forest); }
+#ss-report .ss-mustard .ss-big { color: var(--ss-forest); }
+#ss-report .ss-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+#ss-report .ss-pills span { border: 1px solid rgba(247,242,231,0.4); border-radius: 999px; padding: 8px 16px; font-size: 14px; }
+#ss-report .ss-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+#ss-report .ss-panel { background: rgba(247,242,231,0.08); border-radius: 6px; padding: 22px; }
+#ss-report .ss-panel .ss-big { color: var(--ss-mustard); font-size: clamp(40px, 9vw, 56px); margin-bottom: 8px; }
+#ss-report .ss-panel .ss-small { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ss-mustard); margin-bottom: 10px; }
+#ss-report .ss-tl { display: grid; gap: 0; border-top: 1px solid var(--ss-line); }
+#ss-report .ss-tl > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--ss-line); }
+#ss-report .ss-yr { font-weight: 700; color: var(--ss-moss); font-variant-numeric: tabular-nums; }
+#ss-report .ss-tl h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+#ss-report .ss-tl p { color: var(--ss-mute); }
+#ss-report .ss-years { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; }
+#ss-report .ss-years > div { padding: 16px 0 22px; border-top: 3px solid var(--ss-moss); }
+#ss-report .ss-years b { display: block; font-family: var(--ss-display); font-weight: 400; font-size: 32px; line-height: 1; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+#ss-report .ss-years span { color: var(--ss-mute); font-size: 15px; display: block; }
+#ss-report .ss-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+#ss-report .ss-tile { background: var(--ss-forest); color: var(--ss-cream); border-radius: 6px; padding: 24px; }
+#ss-report .ss-tile .ss-big { color: var(--ss-mustard); margin-bottom: 10px; font-size: clamp(40px, 9vw, 58px); }
+#ss-report .ss-quote { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; align-items: start; margin-bottom: 30px; }
+#ss-report .ss-photo { width: 150px; height: 150px; max-width: 100%; border-radius: 50%; object-fit: cover; display: block; }
+#ss-report blockquote { margin: 0; font-family: var(--ss-display); font-size: clamp(19px, 3.6vw, 24px); line-height: 1.35; }
+#ss-report .ss-by { margin-top: 16px; font-size: 15px; }
+#ss-report .ss-by b { display: block; font-size: 17px; }
+#ss-report .ss-by span { opacity: 0.85; }
+#ss-report .ss-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-top: 24px; border-top: 1px solid rgba(247,242,231,0.3); }
+#ss-report .ss-facts p { font-size: 15px; }
+#ss-report .ss-facts p b { font-weight: 700; }
+#ss-report .ss-next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+#ss-report .ss-next > div { background: var(--ss-white); border: 1px solid var(--ss-line); border-radius: 6px; padding: 22px; }
+#ss-report .ss-next h3 { font-family: var(--ss-display); font-weight: 400; font-size: 24px; margin-bottom: 10px; color: var(--ss-moss); }
+#ss-report .ss-next p { color: var(--ss-mute); font-size: 15px; }
+#ss-report .ss-source { font-size: 13px; opacity: 0.75; margin-top: 12px; line-height: 1.4; }
+#ss-report .ss-btn { display: inline-block; margin-top: 26px; background: #e0f2b7; color: var(--ss-forest); font-family: var(--ss-body); font-weight: 700; font-size: 17px; line-height: 1; text-decoration: none; padding: 16px 30px; border-radius: 999px; transition: background 0.15s ease; }
+#ss-report .ss-btn:hover { background: #ecf8cd; }
+#ss-report .ss-btn:focus-visible { outline: 3px solid var(--ss-mustard); outline-offset: 3px; }
+#ss-report .ss-close h2 { font-size: clamp(34px, 8vw, 52px); line-height: 1.05; margin-bottom: 0; color: var(--ss-forest); }
+#ss-report .ss-close { background: var(--ss-mustard); color: var(--ss-forest); }
+#ss-report .ss-close .ss-btn { background: var(--ss-forest); color: #e0f2b7; }
+#ss-report .ss-close .ss-btn:hover { background: #2f4430; }
+#ss-report .ss-sources .ss-eyebrow { margin-bottom: 10px; }
+#ss-report .ss-sources p.ss-list { font-size: 14px; line-height: 1.6; opacity: 0.8; max-width: 70ch; }
+#ss-report .ss-tbd { background: var(--ss-mustard); color: var(--ss-forest); padding: 0 6px; border-radius: 3px; }
+@media (max-width: 640px) {
+  #ss-report .ss-band { padding-block: 36px; }
+  #ss-report .ss-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #ss-report .ss-row, #ss-report .ss-two, #ss-report .ss-split, #ss-report .ss-tiles, #ss-report .ss-next, #ss-report .ss-facts { grid-template-columns: minmax(0, 1fr); }
+  #ss-report .ss-row { gap: 12px; }
+  #ss-report .ss-tl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  #ss-report .ss-years { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #ss-report .ss-quote { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  #ss-report .ss-photo { width: 120px; height: 120px; }
+}
+@media (max-width: 380px) { #ss-report .ss-years { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<main id="ss-report">
+
+  <header class="ss-band ss-dark">
+    <p class="ss-eyebrow">A SweetLeaf&reg; Report &middot; November 2026</p>
+    <h1>The State of Sweeteners</h1>
+    <p class="ss-lede" style="margin-top:18px">Sweeteners have changed. Most people's idea of them hasn't.</p>
+    <a class="ss-btn" href="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/The_State_of_Sweeteners_Report.pdf?v=1793813642">Explore The Study</a>
+    <div class="ss-stats">
+      <div class="ss-stat"><b>304</b><span>stevia users surveyed</span></div>
+      <div class="ss-stat"><b>12+</b><span>research, regulatory &amp; industry sources</span></div>
+      <div class="ss-stat"><b>U.S.</b><span>retail sales data from SPINS</span></div>
+      <div class="ss-stat"><b>RD</b><span>registered dietitian perspective</span></div>
+    </div>
+  </header>
+
+  <section class="ss-band ss-light" aria-labelledby="ss-h1">
+    <p class="ss-eyebrow">01 &middot; What 304 stevia users told us</p>
+    <h2 id="ss-h1">Trust is settled. Awareness isn't.</h2>
+    <p class="ss-intro">These are people who already use stevia. If they don't know where it's hiding, the general public knows even less.</p>
+
+    <div class="ss-card">
+      <div class="ss-row">
+        <div class="ss-big">97%</div>
+        <div>
+          <p>correctly know stevia is a natural, plant-derived sweetener</p>
+          <div class="ss-bar" role="img" aria-label="97 percent"><i style="width:97%;background:var(--ss-moss)"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ss-card">
+      <div class="ss-row">
+        <div class="ss-big">1 in 3</div>
+        <div>
+          <p>couldn't name a single everyday product that contains stevia, and another 15% weren't sure</p>
+          <div class="ss-bar" role="img" aria-label="33 percent named none, 15 percent weren't sure"><i style="width:33%;background:var(--ss-moss)"></i><i style="width:15%;background:var(--ss-mustard)"></i></div>
+          <div class="ss-key"><em style="--c:var(--ss-moss)">33% named none</em><em style="--c:var(--ss-mustard)">15% weren't sure</em></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ss-two">
+      <div class="ss-card">
+        <div class="ss-big">#1</div>
+        <p style="margin-top:10px">reason they don't buy more: "not available where I shop," ahead of taste, price and brand confusion</p>
+      </div>
+      <div class="ss-card ss-mustard">
+        <div class="ss-big">43%</div>
+        <p style="margin-top:10px">weren't sure whether stevia's taste or formulation has changed in the last 5&ndash;10 years</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ss-band ss-dark" aria-labelledby="ss-h2">
+    <p class="ss-eyebrow">02 &middot; Hiding in plain sight</p>
+    <h2 id="ss-h2">Stevia is already in your cart</h2>
+    <p class="ss-intro" style="color:inherit;opacity:0.85">It's now common in categories most shoppers wouldn't guess.</p>
+    <div class="ss-pills">
+      <span>Coffee creamers</span><span>High-protein yogurt</span><span>Protein bars &amp; shakes</span>
+      <span>Flavored waters</span><span>Zero-sugar sodas</span><span>Ketchup &amp; BBQ sauce</span>
+      <span>Bakery &amp; snacks</span><span>Electrolyte drinks</span>
+    </div>
+    <div class="ss-split">
+      <div class="ss-panel">
+        <div class="ss-big">$16B</div>
+        <p>in total U.S. dollar sales of products containing stevia, up from $12B in 2023</p>
+        <p class="ss-source">Source: SPINS, U.S. sales of products containing stevia, 2023 vs. 2025</p>
+      </div>
+      <div class="ss-panel">
+        <p class="ss-small">Recently reformulated</p>
+        <p>Coca-Cola Zero Sugar &middot; vitaminwater Zero &middot; Red Bull Zero &middot; Capri Sun, all with stevia or monk fruit</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ss-band ss-light" aria-labelledby="ss-h3">
+    <p class="ss-eyebrow">03 &middot; What's actually changed</p>
+    <h2 id="ss-h3">The stevia people remember isn't the stevia on shelves today</h2>
+    <div class="ss-tl" style="margin-top:24px">
+      <div><div class="ss-yr">2008&ndash;12</div><div><h3>The first impression</h3><p>Early Reb A stevia had a bitter, licorice-like aftertaste, and many consumers formed their opinion right here.</p></div></div>
+      <div><div class="ss-yr">2015&ndash;18</div><div><h3>Better molecules</h3><p>Bioconversion and fermentation unlock Reb D and Reb M, the best-tasting parts of the leaf, at commercial scale.</p></div></div>
+      <div><div class="ss-yr">2020&ndash;23</div><div><h3>Scale</h3><p>A roughly 4x expansion in bioconversion capacity makes better-tasting stevia widely available.</p></div></div>
+      <div><div class="ss-yr">2024&ndash;26</div><div><h3>Refinement</h3><p>New regulatory clearances and advanced blending cut residual bitterness further.</p></div></div>
+    </div>
+  </section>
+
+  <section class="ss-band ss-sand" aria-labelledby="ss-h4">
+    <p class="ss-eyebrow">04 &middot; How we got here</p>
+    <h2 id="ss-h4">A century and a half of sweeteners</h2>
+    <div class="ss-years" style="margin-top:24px">
+      <div><b>1879</b><span>Saccharin discovered</span></div>
+      <div><b>1981</b><span>Aspartame approved for soft drinks</span></div>
+      <div><b>1998</b><span>Sucralose approved</span></div>
+      <div><b>2008</b><span>Stevia cleared by FDA (GRAS)</span></div>
+      <div><b>2023</b><span>WHO's IARC calls aspartame "possibly carcinogenic"; FDA reaffirms its safety</span></div>
+      <div><b>2026</b><span>Court rules allulose counts as a "sugar" on labels</span></div>
+    </div>
+  </section>
+
+  <section class="ss-band ss-light" aria-labelledby="ss-h5">
+    <p class="ss-eyebrow">05 &middot; Why now</p>
+    <h2 id="ss-h5">Forces converging on the sweetener aisle</h2>
+    <div class="ss-tiles" style="margin-top:24px">
+      <div class="ss-tile"><div class="ss-big">26%</div><p>total dollar share of stevia, amongst Low &amp; No Calorie Sweeteners</p><p class="ss-source">Source: SPINS, U.S. SS Sweeteners Low &amp; No Calorie, $ sales, full-year 2025 share</p></div>
+      <div class="ss-tile"><div class="ss-big">23%</div><p>of U.S. households had a GLP-1 user as of fall 2025, up 4 points in a year (Circana)</p></div>
+      <div class="ss-tile"><div class="ss-big">2026</div><p>A federal appeals court rules allulose legally counts as a "sugar," putting "zero sugar" labels in question</p></div>
+      <div class="ss-tile"><div class="ss-big">~2028</div><p>FDA's proposed front-of-pack rule would rate added sugars Low, Medium or High</p></div>
+    </div>
+  </section>
+
+  <section class="ss-band ss-green" aria-labelledby="ss-h6">
+    <p class="ss-eyebrow" style="color:var(--ss-mustard)">06 &middot; What experts are seeing</p>
+    <h2 id="ss-h6" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">What experts are seeing</h2>
+    <div class="ss-quote">
+      <img class="ss-photo" alt="Hailey Gorski, RD" width="150" height="150" src="data:image/jpeg;base64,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">
+      <div>
+        <blockquote>"More of my clients are on GLP-1 medications or paying closer attention to gut health, and they're asking smarter questions about what's in their food. They want sweetness that won't spike blood sugar or upset their stomach. Plant-based options like stevia have become a practical tool in those conversations, especially when they're paired with fiber."</blockquote>
+        <p class="ss-by"><b>Hailey Gorski, RD</b><span>@thetipsykaledietician &middot; SweetLeaf brand partner</span></p>
+      </div>
+    </div>
+    <div class="ss-facts">
+      <p><b>Fiber is now a clinical tool,</b> including for GLP-1 users (25&ndash;38g a day)</p>
+      <p><b>Stevia and monk fruit rank</b> among the gentlest sweeteners for sensitive guts</p>
+      <p><b>"Functional" sweetening,</b> with a fiber or prebiotic benefit, is going mainstream</p>
+    </div>
+  </section>
+
+  <section class="ss-band ss-light" aria-labelledby="ss-h7">
+    <p class="ss-eyebrow">07 &middot; Looking ahead</p>
+    <h2 id="ss-h7">The next chapter is already in the lab</h2>
+    <div class="ss-next" style="margin-top:24px">
+      <div><h3>Sweet proteins</h3><p>Brazzein got its first U.S. clearance in June 2026. Blends with stevia aim to close the last of the aftertaste gap.</p></div>
+      <div><h3>Steady growth</h3><p>Stevia, monk fruit and allulose are all forecast to grow at mid- to high-single-digit rates into the 2030s.</p></div>
+      <div><h3>A new generation</h3><p>Gen Z is the most open to plant-based sweeteners once taste is on par, and puts high trust in dietitians.</p></div>
+    </div>
+  </section>
+
+  <section class="ss-band ss-close" aria-labelledby="ss-h8">
+    <h2 id="ss-h8">Sweeteners haven't stood still. It's time to try them again.</h2>
+    <a class="ss-btn" href="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/The_State_of_Sweeteners_Report.pdf?v=1793813642">Explore The Study</a>
+  </section>
+
+  <footer class="ss-band ss-dark ss-sources">
+    <p class="ss-eyebrow">Drawn from more than a dozen sources</p>
+    <p class="ss-list">SweetLeaf Sweetener Check-In (online survey of 304 stevia users, Sept 9&ndash;18, 2026; directional, not nationally representative) &middot; SPINS &middot; Circana &middot; Fact.MR &middot; Coherent Market Insights &middot; U.S. FDA &middot; WHO/IARC &middot; JECFA &middot; Franco v. Chobani (7th Cir. 2026) &middot; Cargill &middot; DSM &middot; Ingredion/PureCircle &middot; Advances in Nutrition &middot; Journal of Nutrition &middot; Stanford Medicine</p>
+  </footer>
+
+</main>

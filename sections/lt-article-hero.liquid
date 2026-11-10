@@ -1,0 +1,274 @@
+{%- assign media = article.image -%}
+{%- style -%}
+  #LT--{{ section.id }} {
+    --bg-color: {{ section.settings.color_bg }};
+    --color: {{ section.settings.color_text }};
+    --font-size: 20px;
+    --gap: 60px;
+    --PT: {{ section.settings.section_padding_top }}px;
+    --PB: {{ section.settings.section_padding_bottom }}px;
+  }
+    #LT--{{ section.id }} .lt-article-hero-media {
+  order: 2;
+    }
+
+    #LT--{{ section.id }} .lt-article-hero-header {
+  order: 1;
+    }
+
+  #LT--{{ section.id }} .lt-article-hero-wrapper {
+    background-color: var(--bg-color);
+    box-shadow: 0 0 0 1px var(--bg-color);
+    color: var(--color);
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--gap) * 2);
+    justify-content: space-between;
+    margin: 0 auto;
+    padding-left: 80px;
+    padding-bottom: var(--PB);
+    padding-top: var(--PT);
+  }
+  #LT--{{ section.id }} .lt-article-hero-header {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+  }
+  #LT--{{ section.id }} .lt-article-hero-title {
+    color: inherit;
+    font-size: calc(var(--font-size) * 4);
+    line-height: 1;
+    margin: 0;
+  }
+
+  #LT--{{ section.id }} .lt-article-hero-info {
+    display: flex;
+    gap: 2.5em;
+    margin-top: 2em;
+    text-transform: uppercase;
+    font-size: calc(var(--font-size) * 1);
+  }
+  #LT--{{ section.id }} .lt-article-hero-media {
+    align-self: end;
+    flex: 0 0 50%;
+  }
+  #LT--{{ section.id }} .lt-article-hero-image {
+    {%- if section.settings.image_border == true -%}
+      border: 1px solid #000;
+    {%- endif -%}
+    {%- if section.settings.image_edges == "rounded" -%}
+      border-radius: 25px;
+    {%- endif -%}
+    overflow: hidden;
+    position: relative;
+  }
+  #LT--{{ section.id }} .lt-article-hero-image > * {
+    display: block;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  @media screen and (min-width: 992px) {
+    #LT--{{ section.id }} .lt-article-hero-image > * {
+      max-height: 75vh;
+    }
+  }
+  @media screen and (max-width: 1600px) {
+    #LT--{{ section.id }} {
+      --font-size: 18px;
+    }
+  }
+
+  @media screen and (max-width: 1300px) {
+    #LT--{{ section.id }} {
+      --font-size: 14px;
+      --gap: 40px;
+    }
+  }
+
+  @media screen and (max-width: 991px) {
+    #LT--{{ section.id }} {
+      --font-size: 14px;
+      --gap: 30px;
+    }
+    #LT--{{ section.id }} .lt-article-hero-wrapper {
+      justify-content: center;
+    }
+    #LT--{{ section.id }} .lt-article-hero-header,
+    #LT--{{ section.id }} .lt-article-hero-media {
+      flex: 1 1 100%;
+    }
+    #LT--{{ section.id }} .lt-article-hero-media {
+      max-width: 450px;
+      padding-top: 0;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #LT--{{ section.id }} {
+      --PT: {{ section.settings.section_padding_top | divided_by: 2 }}px;
+      --PB: {{ section.settings.section_padding_bottom | divided_by: 2 }}px;
+    }
+    #LT--{{ section.id }} .lt-article-hero-wrapper {
+      padding: var(--PT) var(--PB);
+        padding-top: 80px;
+    }
+    #LT--{{ section.id }} .lt-article-hero-header {
+      text-align: center;
+      padding-bottom: 0;
+    }
+    #LT--{{ section.id }} .lt-article-hero-title {
+      font-size: 42px;
+    }
+    #LT--{{ section.id }} .lt-article-hero-info {
+      flex-direction: initial;
+      gap: 10px;
+      justify-content: space-between;
+      margin-top: calc(var(--font-size) * 2);
+      font-size: 11px;
+    }
+  }
+{%- endstyle -%}
+
+<!-- This section is designed and built by Luna Templates. Find more at https://lunatemplates.co -->
+
+<div id="LT--{{ section.id }}" class="LT__section luna-templates__article-hero">
+  <div class="lt-article-hero-wrapper">
+    <div class="lt-article-hero-media">
+      <div class="lt-article-hero-image">
+        {%- liquid
+          if media
+            echo media | image_url: width: media.width | image_tag
+          else
+            echo 'blog-apparel-1' | placeholder_svg_tag
+          endif
+        -%}
+      </div>
+    </div>
+    <div class="lt-article-hero-header">
+      {%- if section.index == 1 -%}
+        <h1 class="lt-article-hero-title">{{ article.title }}</h1>
+      {%- else -%}
+        <h2 class="lt-article-hero-title">{{ article.title }}</h2>
+      {%- endif -%}
+      <div class="lt-article-hero-info">
+        {%- if section.settings.show_author -%}
+          <div class="lt-article-hero-author">{{ article.author }}</div>
+        {%- endif -%}
+        {%- if section.settings.show_date -%}
+          <div class="lt-article-hero-created">
+            <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+              {{- article.published_at | date: '%B %e, %Y' -}}
+            </time>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.show_read_time -%}
+          <div class="lt-article-read-time">
+            {{- article.content | strip_html | split: ' ' | size | divided_by: 200 | plus: 1 }} minute read
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "💫 Article Hero",
+  "tag": "section",
+  "settings": [
+    {
+      "content": "Content",
+      "type": "header"
+    },
+    {
+      "default": true,
+      "id": "show_author",
+      "label": "Show author",
+      "type": "checkbox"
+    },
+    {
+      "default": true,
+      "id": "show_date",
+      "label": "Show date",
+      "type": "checkbox"
+    },
+    {
+      "default": true,
+      "id": "show_read_time",
+      "label": "Show read time",
+      "type": "checkbox"
+    },
+    {
+      "content": "Layout",
+      "type": "header"
+    },
+    {
+      "default": "rounded",
+      "id": "image_edges",
+      "label": "Image Edges",
+      "options": [
+        { "label": "Rounded", "value": "rounded" },
+        { "label": "Square", "value": "square" }
+      ],
+      "type": "select"
+    },
+    {
+      "default": true,
+      "id": "image_border",
+      "label": "Show Image Border",
+      "type": "checkbox"
+    },
+    {
+      "content": "Color",
+      "type": "header"
+    },
+    {
+      "type": "color",
+      "id": "color_bg",
+      "label": "Background Color",
+      "default": "#382A11"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text Color",
+      "default": "#FFF6EC"
+    },
+    {
+      "content": "Spacing",
+      "type": "header"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "💫 Article Hero",
+      "category": "Custom"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["article"]
+  }
+}
+{% endschema %}

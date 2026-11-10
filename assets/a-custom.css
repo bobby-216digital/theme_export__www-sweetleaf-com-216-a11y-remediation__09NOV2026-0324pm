@@ -1,0 +1,857 @@
+/* Custom Typography */
+
+:root {
+	--font-body-family: mr-eaves-xl-sans;
+    --font-body-style: normal;
+    --font-weight-body: 400;
+    --FONT-WEIGHT-BODY-BOLD: 700;
+    --font-heading-family: mr-eaves-xl-sans ;
+    --font-heading-style: normal;
+    --font-heading-weight: 800;
+}
+
+
+body {
+  font-family: var(--font-body-family);
+  line-heigt: 1.5 !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headin-family);
+  font-weight: 800;
+  line-height: 1 !important;
+}
+
+.hero__subheading {
+  font-family: mr-eaves-xl-sans, sans-serif;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.navlink--toplevel {
+    font-family: var(--font-headin-family);
+}
+
+.btn {
+    font-family: var(--font-headin-family);
+    line-height: 1 !important;
+}
+
+.announcement__bar,
+.announcement__text,
+.announcement__slide,
+.announcement__bar .heading-x-small,
+.announcement__bar .body-small,
+.announcement__bar .font-heading {
+  font-family: mr-eaves-xl-sans, sans-serif !important;
+  font-weight: 800; 
+  letter-spacing: 0.03em; 
+}
+
+
+/* Remove From on Product Pricing */
+
+.product-information .price small {
+  display: none !important;
+}
+
+/* OUR STORY PAGE - Timeline Lowercase S in Subheading */
+.timeline__content__outer .hero__subheading {
+  text-transform: capitalize;
+}
+ 
+/* PRODUCT PAGE - Highlights Outline Border Thickness*/
+.highlights__item__background--border {
+    border: 10px solid var(--btn-border);
+}
+
+/* PRESS PAGE - Blog Card Design*/
+      .article__image__outer {
+  border-radius: 25px 25px 0 0;
+}
+.article__text-wrapper {
+  background-color: #f6f0d8;
+  padding-left: 40px;
+  padding-right: 40px;
+  padding-bottom: 25px;
+  border-radius: 0 0 25px 25px;
+}
+
+
+/* Add To Cart Button Styling */
+.product-item quick-add-product,
+.product-item .quick-add__holder {
+  position: static !important;
+  transform: none !important;
+  margin-top: 1rem !important;
+  text-align: center !important;
+}
+
+.product-item .quick-add__button {
+  position: static !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+
+.product-item quick-add-product,
+.product-item .quick-add__holder,
+.product-item .quick-add__button {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: none !important;
+  position: static !important;
+  z-index: auto !important;
+}
+
+
+.product-item quick-add-product,
+.product-item .quick-add__holder {
+  display: block !important;
+}
+
+.product-item .quick-add__holder {
+  width: 100% !important;
+  display: block !important;
+  margin-top: 1rem !important;
+  text-align: center !important;
+}
+
+.product-item .quick-add__button {
+  width: 100% !important;  
+  max-width: none !important;
+  display: block !important; 
+}
+
+.product-item .quick-add__button {
+  background: #355F39 !important;
+  color: #F6F0D8 !important;  
+  border: none !important;
+}
+
+/* Let the button use Broadcast's built-in hover animation */
+.product-item .quick-add__button {
+  position: relative !important;
+  overflow: hidden !important;
+  backface-visibility: hidden;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+/* This is the Broadcast swipe overlay */
+.product-item .quick-add__button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #27482B;
+  transform: translateY(100%);
+  transition: transform .25s ease;
+  z-index: 0;
+}
+
+/* Text stays on top */
+.product-item .quick-add__button > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hover = the “swipe up darken” effect */
+.product-item .quick-add__button:hover::before {
+  transform: translateY(0);
+}
+
+.product-item .quick-add__button::after {
+  content: none !important;
+}
+
+/* === COLUMNS SECTION — IMAGE OVERLAY (FINAL WORKING VERSION) === */
+
+#SectionColumns--template--19069024469190__section_columns_QhKxqm .column__inner {
+  position: relative;
+}
+
+#SectionColumns--template--19069024469190__section_columns_QhKxqm .column__image::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  background:rgba(0,0,0,0.30);
+}
+
+/* --- HIDE THE EXTRA IMAGE (broadcast loads both desktop + mobile figures) --- */
+#SectionColumns--template--19069024469190__section_columns_QhKxqm .column__image .desktop {
+  display: block;
+}
+#SectionColumns--template--19069024469190__section_columns_QhKxqm .column__image .mobile {
+  display: none;
+}
+
+@media (max-width: 749px) {
+  #SectionColumns--template--19069024469190__section_columns_QhKxqm .column__image .desktop {
+    display: none;
+  }
+  #SectionColumns--template--19069024469190__section_columns_QhKxqm .column__image .mobile {
+    display: block;
+  }
+}
+
+/* Keep the image in the layout */
+#SectionColumns--template--19069024469190__section_columns_QhKxqm .column__image {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+#SectionColumns--template--19069024469190__section_columns_QhKxqm .column__image figure {
+  width: 100%;
+  height: auto;
+  position: relative;
+  display: block;
+  z-index: 1;
+}
+
+/* --- CENTERED OVERLAY CONTENT --- */
+#SectionColumns--template--19069024469190__section_columns_QhKxqm .column__content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* center perfectly */
+  z-index: 10;
+  color: #ffffff;
+  text-align: center;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Heading styles */
+#SectionColumns--template--19069024469190__section_columns_QhKxqm .column__heading {
+  margin: 0 0 10px;
+  padding: 0;
+  color: #ffffff;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+/* Optional: make button clickable on top of overlay */
+#SectionColumns--template--19069024469190__section_columns_QhKxqm .column__content a {
+  pointer-events: auto;
+}
+
+/* MOBILE TWEAKS */
+@media (max-width: 749px) {
+  #SectionColumns--template--19069024469190__section_columns_QhKxqm .column__heading {
+    font-size: 1.6rem;
+  }
+}
+
+#conversion--calculator .pro--tip {
+    text-align: center;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+
+/* Round all product images sitewide — Broadcast 8.0 */
+.product-item__image,
+.product-grid-item__image,
+.product-card__image,
+.product-item .image__container img,
+.product-item img,
+.product-card img {
+  border-radius: 10px !important; /* adjust to taste */
+  overflow: hidden !important;
+}
+
+
+/* Round collection list section images — Broadcast 8.0 */
+.collection-item__image,
+.collection-item__image img,
+.collection-card__image,
+.collection-card__image img {
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+
+/* Columns section images — 10px radius */
+.columns .column__image,
+.columns .column__image img,
+.column__image,
+.column__image img,
+.column figure img {
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+/* COLLECTION PAGE - FILTER BOX STYLING */
+.collection__sidebar__slider {
+  border-width: 0 !important;
+}
+
+.filter-group__heading {
+  border-bottom: 0 !important;
+  font-family: var(--font-headin-family);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: .02rem;
+}
+
+.collection__nav {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+
+.popout--group .popout__toggle, .popout--sort .popout__toggle {
+  border-left: 0 !important;
+}
+
+.popout--group .popout__toggle{
+  border-right: 0 !important;
+}
+
+
+.popout__toggle .icon-filter
+{
+  background-image: url('https://cdn.shopify.com/s/files/1/0094/8361/6316/files/noun-filter-4604465-365F39.svg?v=1763421499');
+  background-repeat: no-repeat;
+  background-size: 1em 1em;
+  background-position: left center;
+  padding-left: 1em !important;
+}
+
+/* Allow sticky to work */
+/* Fix parent so sticky is allowed */
+.collection__sidebar,
+.collection__sidebar__slider {
+  overflow: visible !important;
+}
+
+/* Sticky filter sidebar (desktop) */
+@media (min-width: 990px) {
+      .collection__sidebar__slider.expanded {
+    position: sticky !important;
+    top: 6.5rem;
+    height: fit-content;
+    align-self: flex-start;
+    z-index: 2;
+  }
+}
+
+/* Product Page Customizations*/
+
+.product__photo {
+  border-radius: 10px;
+}
+
+/* --- MAIN WRAPPER (adds padding + limits width) --- */
+#conversion--calculator {
+  max-width: 1200px;  
+  margin: 0 auto;
+  padding-left: 4rem;
+  padding-right: 4rem;
+  box-sizing: border-box;
+}
+
+
+/* --- TABLE RESET --- */
+.conversion-calculator table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+/* --- ROW “CARDS” --- */
+.conversion-calculator tr {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+/* --- CELL SPACING --- */
+.conversion-calculator th,
+.conversion-calculator td {
+  padding: 18px 10px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+/* --- HEADER STYLING --- */
+.conversion-calculator th {
+  font-weight: 600;
+  color: #335B4B; /* deeper green */
+  text-transform: lowercase;
+}
+
+/* --- INPUTS --- */
+.conversion-calculator input[type="text"],
+.conversion-calculator input[type="number"] {
+  width: 100%;
+  max-width: 90px;
+  padding: 10px 12px;
+  border: 1px solid #d8e6df;
+  border-radius: 8px;
+  background: white;
+  font-size: 14px;
+}
+
+.conversion-calculator input:focus {
+  outline: none;
+  border-color: #80a699;
+  box-shadow: 0 0 0 2px #dbe8e2;
+}
+
+/* --- PRODUCT IMAGE --- */
+.conversion-calculator .product-image img {
+  max-width: 30px;
+  height: auto;
+}
+
+/* --- NAME UNDER IMAGE --- */
+.conversion-calculator .product-name {
+  font-size: 10px;
+  color: #335B4B;
+  margin-top: 6px;
+  line-height: 1;
+}
+
+/* PRODUCT IMAGE + NAME (REAL FIX) */
+.conversion-calculator table tr td:first-child {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  /* spacing & alignment */
+  padding: 16px 12px;
+  text-align: left !important;
+  justify-content: flex-start;
+}
+
+/* Image size */
+.conversion-calculator table tr td:first-child img {
+  width: 42px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* Product name next to image */
+.conversion-calculator table tr td:first-child .product-name {
+  margin: 0;            /* remove top margin */
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e2926;
+  line-height: 1.2;
+  text-align: left;
+}
+
+
+
+/* --- MOBILE --- */
+@media (max-width: 750px) {
+  .conversion-calculator {
+    padding: 0 16px;
+  }
+
+  .conversion-calculator table,
+  .conversion-calculator tr,
+  .conversion-calculator td {
+    display: block;
+    width: 100%;
+  }
+
+  .conversion-calculator tr {
+    margin-bottom: 20px;
+    padding: 16px;
+  }
+
+  .conversion-calculator th {
+    display: none;
+  }
+
+  .conversion-calculator input {
+    max-width: 100%;
+  }
+}
+
+/* Hide the Pre Footer on Shop Page */
+
+body.template-product .group-pre-footer {
+  display: none !important;
+}
+
+.product__tax.caption.rte {
+  display: none;
+}
+
+.sls-purchase-options-label {
+  display: none;
+}
+
+ .sls-savings-badge {
+   background-color: #0087b8;
+   color: white;
+}
+
+.sls-savings-badge::before {
+  background: conic-gradient(transparent 45deg, #0087b8 45deg 135deg, transparent 125deg 360deg);
+}
+
+.jdgm-preview-badge .jdgm-star.jdgm-star {
+    color: #365f39;
+}
+
+body.template-product #MainContent {
+  position: relative;
+  z-index: 0;
+  background-image: url("https://cdn.shopify.com/s/files/1/0094/8361/6316/files/SweetLeaf_Background.png?v=1763653503");
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: cover;
+  background-color: #F6F0D8;   
+
+}
+.product-item .quick-add__holder {
+  width: auto !important;
+  max-width: 200px; 
+  margin: 1rem auto 0 auto !important;
+  text-align: center !important;
+  display: block !important;
+}
+
+/* Seal Subscription App Padding */
+
+.sealsubs-container .sls-purchase-options-container .sls-option-container, .sealsubs-container .sls-purchase-options-container .sls-option-container.sls-active {
+  padding: 0.25em 0.75em !important;
+}
+
+.sealsubs-container .sls-option-container label {
+  text-transform: capitalize !important;
+}
+
+/* MOBILE: Replace Broadcast's gradient for color-scheme-5 */
+@media (max-width: 749px) {
+  .color-scheme-5 {
+    --COLOR-BG-GRADIENT: linear-gradient(
+      180deg, 
+      #bed6c3 0%,   
+      #bed6c3 50%,
+      #F6F0D8 50%,
+      #F6F0D8 100%
+    );
+  }
+}
+
+  /* Undo the broad cream background on the entire images container */
+  .template-product .product__images {
+    --COLOR-BG: transparent;
+    background-image: none;
+  }
+
+/* Apply cream ONLY behind the main hero image area */
+  .template-product .product__images .product__slides,
+  .template-product .product__images .product__slides .product__slide,
+  .template-product .product__images .product__slides .product__photo,
+  .template-product .product__images .product__slides .image-wrapper {
+    --COLOR-BG: #f6f0d8;     /* cream card */
+    background-image: none;
+  }
+
+  /* Make sure the thumbnail strip stays transparent */
+  .template-product .product__thumbs,
+  .template-product .product__thumbs__holder,
+  .template-product .product__thumb,
+  .template-product .product__thumb .image-wrapper {
+    --COLOR-BG: transparent;
+    background-image: none;
+  }
+
+  /* Keep each individual thumbnail transparent so they appear normal */
+  .template-product .product__thumbs__holder,
+  .template-product .product__thumb,
+  .template-product .product__thumb .image-wrapper {
+    --COLOR-BG: transparent !important;
+    background-image: none !important;
+  }
+
+    /* Keep the strip itself sitting on the gradient/section bg */
+  .template-product .product__thumbs {
+    background: transparent;
+    background-image: none;
+  }
+
+  /* Put a solid cream behind the PNGs themselves */
+  .template-product .product__thumb .image-wrapper img {
+    background-color: #ffffff; /* same cream as your main card */
+    background-image: none;
+  }
+
+ /* 1. Round the visible wrapper */
+  .template-product .product__thumb .image-wrapper {
+    border-radius: 10px !important;
+    overflow: hidden;
+  }
+
+  /* 2. Round lazy-image backfill wrappers (Broadcast uses these) */
+  .template-product .product__thumb .lazy-image,
+  .template-product .product__thumb .lazy-image--backfill {
+    border-radius: 10px !important;
+    overflow: hidden;
+  }
+
+  /* 3. Round the image itself */
+  .template-product .product__thumb img {
+    border-radius: 10px !important;
+  }
+
+  /* 4. Round the active-state overlay wrapper (the one causing the problem) */
+  .template-product .product__thumb.is-active::before,
+  .template-product .product__thumb.is-active,
+  .template-product .product__thumb[data-thumb-item] {
+    
+    overflow: hidden;
+  }
+
+   /* Outermost tile container */
+  .template-product .product__thumb {
+    border-radius: 10px;
+    overflow: hidden;
+    
+  }
+
+  /* Link wrapper */
+  .template-product .product__thumb__link {
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  /* Figure + lazy wrappers */
+  .template-product .product__thumb .image-wrapper,
+  .template-product .product__thumb .lazy-image,
+  .template-product .product__thumb .lazy-image--backfill {
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #f6f0d8;
+  }
+
+  /* Actual image */
+  .template-product .product__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    background-color: #f6f0d8;
+  }
+
+  /* Active state still needs to respect rounding */
+  .template-product .product__thumb.is-active {
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+.template-product .product__thumb {
+    border-radius: 0px !important;
+}
+
+.radio__fieldset .radio__button label {
+  font-size: 16px !important;
+  letter-spacing: 0;
+  padding: 10px;
+}
+
+
+/* Review Product Accordion */
+
+
+/* Broadcast accordion: replace arrow with + / − */
+details.accordion > summary.accordion__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Hide the arrow icon (icon-nav-arrow-down) */
+details.accordion > summary.accordion__title .icon,
+details.accordion > summary.accordion__title svg {
+  display: none;
+}
+
+/* Add plus by default */
+details.accordion > summary.accordion__title::after {
+  content: "+";
+  font-size: 1em;
+  line-height: 1;
+  font-weight: 400;
+}
+
+/* Swap to minus when open */
+details.accordion[open] > summary.accordion__title::after {
+  content: "−";
+}
+
+details.accordion > summary.accordion__title .accordion__title-text {
+  flex: 1;
+}
+
+details.accordion > summary.accordion__title .accordion__title-text {
+  font: inherit;
+}
+
+details#Details-reviews,
+details[id*="-reviews"] {
+  /* no styles here; selector helper only */
+}
+
+details[id*="-reviews"] > summary.accordion__title {
+  padding-block: 0.5em;
+  line-height: 1;
+}
+
+details[id*="-reviews"] > summary.accordion__title .accordion__title-text {
+  line-height: 1;
+}
+
+/* PDP Accordions */
+
+.product__block--accordion .accordion__title {
+    padding-top: .5rem !important;
+    padding-bottom: .5rem !important;
+}
+
+
+
+/* Contact page: tighten spacing between the info column + the form column */
+.template-page .contact,
+.template-page [class*="contact"] {
+  --contact-gap: 24px;
+}
+
+.template-page .contact .grid,
+.template-page [class*="contact"] .grid,
+.template-page .contact [class*="grid"],
+.template-page [class*="contact"] [class*="grid"] {
+  column-gap: var(--contact-gap);
+  gap: var(--contact-gap);
+}
+
+/* Reduce text-column spacing so it doesn't “push away” from the form */
+.template-page .contact .rte > * + *,
+.template-page [class*="contact"] .rte > * + * {
+  margin-top: 0.5rem;
+}
+
+/* Customer Login Styling */
+
+/* Customer login page: center everything into a single column */
+.account--login .wrapper--narrow {
+  max-width: 640px; /* keep it from going too wide */
+}
+
+.account--login .login,
+.account--login [data-recover-password],
+.account--login .wholesale-login {
+  text-align: center;
+  margin-inline: auto;
+}
+
+/* Make form fields behave nicely in a centered column */
+.account--login .form-field {
+  text-align: left; /* labels align nicely */
+}
+
+.account--login input[type="email"],
+.account--login input[type="password"],
+.account--login input[type="text"] {
+  width: 100%;
+}
+
+/* The main culprit: this row is splitting Sign In and Forgot Password */
+.account--login .forgot-password {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+/* Ensure the Sign In button sits centered */
+.account--login .forgot-password .btn {
+  width: auto;
+  min-width: 160px;
+}
+
+/* Forgot password link centered */
+.account--login .forgot-password .text-link {
+  display: inline-block;
+}
+
+/* Center the create account prompt block (your <p><center>…</center></p>) */
+.account--login .forgot-password p {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* Subscriptions help + wholesale: keep them centered and not weirdly spaced */
+.account--login .wholesale-login {
+  margin-top: 25px;
+}
+
+.account--login .wholesale-login .login-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+/* Optional: tighten spacing for the help section if it's feeling floaty */
+.account--login h5.page__heading,
+.account--login .page__heading {
+  text-align: center;
+}
+
+/* Tighten space under Customer Login heading */
+.account--login .login .page__heading {
+  margin-bottom: 0px; /* adjust down from theme default */
+}
+
+/* Remove extra top margin on first input */
+.account--login .login .form-field:first-of-type {
+  margin-top: 0;
+}
+
+.account--login form#customer_login {
+  padding-bottom: 5px !important;
+}
+
+.account--login form#customer_login .forgot-password {
+  margin-bottom: 5px;
+}
+
+.inline-nav li a {
+  color: #355f39;
+}
+
+/* SEAL subscription helper link: remove the theme gradient/alpha underline */
+#seal-login-helper a.link.link--underline {
+  color: #355f39 !important;
+  --main-color: #355f39;
+  text-underline-offset: 3px;
+}
+
+.hidden { display: none !important; }
+
+/* THUMBNAIL RESIZE FOR DRIZZLE */
+
+.product__thumbs .product__thumb {
+  flex: 0 0 auto;
+  min-width: 72px; /* or 80px */
+}
+
+
+  
