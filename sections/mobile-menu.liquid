@@ -349,17 +349,20 @@
   <header-drawer
     class="drawer drawer--header{% if settings.type_nav_caps %} caps{% endif %}"
     data-drawer
-    aria-label="{{ 'layout.header.menu' | t }}"
     id="mobile-menu-{{ section.id }}"
   >
-    <div class="drawer__inner" data-drawer-inner>
+    <div
+      class="drawer__inner"
+      data-drawer-inner
+      role="dialog"
+      aria-modal="true"
+      aria-label="{{ 'layout.header.menu' | t }}"
+    >
       <header class="drawer__head">
         <button
           class="drawer__close"
           data-drawer-close
-          aria-label="{{ 'general.accessibility.show_menu' | t }}"
-          aria-haspopup="true"
-          aria-expanded="true"
+          aria-label="{{ 'general.accessibility.exit_menu' | t }}"
           aria-controls="mobile-menu-{{ section.id }}"
         >
           {%- render 'icon-cancel' -%}
@@ -369,6 +372,7 @@
           <a
             class="header__logo__link header__logo__link--drawer"
             href="{{ routes.root_url }}"
+            aria-label="{{ logo.alt | default: shop.name | strip_html | escape }}"
             data-logo-link
             style="{{ mobile_menu_logo_style }}"
           >

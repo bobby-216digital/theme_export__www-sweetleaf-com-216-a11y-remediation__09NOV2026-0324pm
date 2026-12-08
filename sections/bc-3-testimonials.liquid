@@ -183,11 +183,13 @@
             >
           {% endif %}
           {% if section.settings.show_stars %}
-            <div class="bc-testimonial-slider-column-stars-div">
-              {% assign star_count = block.settings.star_rating | default: 5 %}
+            {% assign star_count = block.settings.star_rating | default: 5 %}
+            <div class="bc-testimonial-slider-column-stars-div" role="img" aria-label="{{ star_count }} out of 5 stars">
               {% for i in (1..5) %}
                 <svg
                   class="bc-testimonial-slider-column-star"
+                  aria-hidden="true"
+                  focusable="false"
                   viewBox="0 0 24 24"
                   fill="{% if i <= star_count %}{{ section.settings.star_color }}{% else %}transparent{% endif %}"
                   stroke="{% if i <= star_count %}none{% else %}{{ section.settings.star_color }}{% endif %}"
@@ -199,8 +201,13 @@
             </div>
           {% endif %}
           <div class="bc-testimonial-slider-inner-div">
+            {%- assign bc_title_text = block.settings.title | strip_html | strip -%}
             <div class="bc-title">
-              {{ block.settings.title | default: '<h3></h3>' }}
+              {%- if bc_title_text != blank -%}
+                {{ block.settings.title }}
+              {%- else -%}
+                <div></div>
+              {%- endif -%}
             </div>
             <div class="bc-text">
               {{

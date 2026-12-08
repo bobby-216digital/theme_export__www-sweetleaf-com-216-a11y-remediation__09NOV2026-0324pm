@@ -329,15 +329,15 @@ padding-right: 1rem !important;
                             <div class="input-group">
                                 <div class="amount-input">
                                     <input onkeyUp="checnum(this);sugarConvCups();" id="sugarCups" name="sugarCups" aria-label="cups of Sugar" type="text" value="00.00">
-                                    <label for="cups">cups</label>
+                                    <label for="sugarCups">cups</label>
                                 </div>
                                 <div class="amount-input">
                                     <input onkeyUp="checnum(this);sugarConvTbsp();" id="sugarTbsp" name="sugarTbsp" aria-label="tbsp of Sugar" type="text" value="00.00">
-                                    <label for="Tbsp">tbsp</label>
+                                    <label for="sugarTbsp">tbsp</label>
                                 </div>
                                 <div class="amount-input">
                                     <input onkeyUp="checnum(this);sugarConvTsp();" id="sugarTsp" name="sugarTsp" aria-label="tsp of Sugar" type="text" value="00.00">
-                                    <label for="tsp">tsp</label>
+                                    <label for="sugarTsp">tsp</label>
                                 </div>
                             </div>
                         </div>
@@ -346,7 +346,7 @@ padding-right: 1rem !important;
                           <table class="" cellpadding="0" cellspacing="0">
                             <thead>
                               <tr>
-                                <th></th>
+                                <th><span class="visually-hidden">Sweetener</span></th>
                                 <th>cups</th>
                                 <th>tbsp</th>
                                 <th>tsp</th>
@@ -357,16 +357,16 @@ padding-right: 1rem !important;
                             </thead>
                             <tbody>
                               <tr>                   
-                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calc-1.png"></div><h6>Stevia Powder</h6></div></td>
+                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calc-1.png" alt=""></div><h6>Stevia Powder</h6></div></td>
                                 <td><input onkeyUp="checnum(this);steviaConvCups();" id="steviaCups" name="steviaCups" aria-label="cups of Stevia Powder" type="text" value="00.00"></td>
                                 <td><input onkeyUp="checnum(this);steviaConvTbsp();" id="steviaTbsp" name="steviaTbsp" aria-label="tbsp of Stevia Powder" type="text" value="00.00"></td>
                                 <td><input onkeyUp="checnum(this);steviaConvTsp();" id="steviaTsp" name="steviaTsp" aria-label="tsp of Stevia Powder" type="text" value="00.00"></td>
-                                <td><input onkeyUp="checnum(this);steviaConvPackets();" id="steviaPackets" name="steviaPackets" aria-label="pkt of Stevia Powder" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);steviaConvPackets();" id="steviaPackets" name="steviaPackets" aria-label="packets of Stevia Powder" type="text" value="00.00"></td>
                                 <td><span class="minus-line"></span></td>                    
                                 <td><span class="minus-line"></span></td>
                               </tr>               	  
                               <tr>
-                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calc-2.png"></div><h6>Stevia Extract Powder</h6></div></td>
+                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calc-2.png" alt=""></div><h6>Stevia Extract Powder</h6></div></td>
                                 <td><span class="minus-line"></span></td>
                                 <td><span class="minus-line"></span></td>
                                 <td><input onkeyUp="checnum(this);steviaConvExtractTsp();" id="steviaExtractTsp" name="steviaExtractTsp" aria-label="tsp of Stevia Extract Powder" type="text" value="00.00"></td>
@@ -375,49 +375,49 @@ padding-right: 1rem !important;
                                 <td><span class="minus-line"></span></td>
                               </tr>
                               <tr>
-                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calc-3.png"></div><h6>Stevia Liquid Dropper</h6></div></td>
+                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calc-3.png" alt=""></div><h6>Stevia Liquid Dropper</h6></div></td>
                                 <td><span class="minus-line"></span></td>
                                 <td><span class="minus-line"></span></td>
                                 <td><span class="minus-line"></span></td>
                                 <td><span class="minus-line"></span></td>
-                                <td><input onkeyUp="checnum(this);steviaConvDrops();" id="steviaDrops" name="steviaDrops" aria-label="drops of Liquid Stevia" type="text" value="00.00"></td>
-                                <td><input onkeyUp="checnum(this);steviaConvLiquidTsp();" id="steviaLiquidTsp" name="steviaLiquidTsp" aria-label="tsp of Liquid Stevia" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);steviaConvDrops();" id="steviaDrops" name="steviaDrops" aria-label="drops of Stevia Liquid Dropper" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);steviaConvLiquidTsp();" id="steviaLiquidTsp" name="steviaLiquidTsp" aria-label="tsp of Stevia Liquid Dropper" type="text" value="00.00"></td>
                               </tr>
                               <tr>
-                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calc-4.png"></div><h6>Monk Fruit Powder</h6></div></td>
-                                <td><input onkeyUp="checnum(this);orangicpowderConvCups();" id="orangicpowderCups" name="orangicpowderCups" aria-label="cups of Organic Monk Fruit Powder" type="text" value="00.00"></td>
-                                <td><input onkeyUp="checnum(this);orangicpowderConvTbsp();" id="orangicpowderTbsp" name="orangicpowderTbsp" aria-label="tbsp of Organic Monk Fruit Powder" type="text" value="00.00"></td>
-                                <td><input onkeyUp="checnum(this);orangicpowderConvTsp();" id="orangicpowderTsp" name="orangicpowderTsp" aria-label="tsp of Organic Monk Fruit Powder" type="text" value="00.00"></td>
-                                <td><input onkeyUp="checnum(this);orangicpowderConvPkt();" id="orangicpowderPkt" name="orangicpowderPkt" aria-label="packets of Organic Monk Fruit Powder" type="text" value="00.00"></td>
-                                <td><span class="minus-line"></span></td>
-                                <td><span class="minus-line"></span></td>
-                              </tr>
-                              <tr>
-                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calc-5.png"></div><h6>Monk Fruit Liquid Squeezable</h6></div></td>
-                                <td><span class="minus-line"></span></td>
-                                <td><span class="minus-line"></span></td>
-                                <td><span class="minus-line"></span></td>
-                                <td><span class="minus-line"></span></td>
-                                <td><input onkeyUp="checnum(this);orangicliquidConvDrops()" id="organicLiquidDrops" name="organicLiquidDrops" aria-label="drops of Organic Monk Fruit Liquid" type="text" value="00.00"></td>
-                                <td><input onkeyUp="checnum(this);orangicliquidConvTsp()" id="orangicliquidTsp" name="orangicliquidTsp" aria-label="tsp of Organic Monk Fruit Liquid" type="text" value="00.00"></td>
-                              </tr>
-                              <tr>
-                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calc-11.png"></div><h6>All-Purpose Sweeteners</h6></div></td>
-                                <td><input onkeyUp="checnum(this);btsConvCups();" id="btsCups" name="btsCups" aria-label="cups of Better Than Sugar!" type="text" value="00.00"></td>
-                                <td><input onkeyUp="checnum(this);btsConvTbsp();" id="btsTbsp" name="btsTbsp" aria-label="tbsp of Better Than Sugar!" type="text" value="00.00"></td>
-                                <td><input onkeyUp="checnum(this);btsConvTsp();" id="btsTsp" name="btsTsp" aria-label="tsp of Better Than Sugar!" type="text" value="00.00"></td>
-                                <td><span class="minus-line"></span></td>
+                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calc-4.png" alt=""></div><h6>Monk Fruit Powder</h6></div></td>
+                                <td><input onkeyUp="checnum(this);orangicpowderConvCups();" id="orangicpowderCups" name="orangicpowderCups" aria-label="cups of Monk Fruit Powder" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);orangicpowderConvTbsp();" id="orangicpowderTbsp" name="orangicpowderTbsp" aria-label="tbsp of Monk Fruit Powder" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);orangicpowderConvTsp();" id="orangicpowderTsp" name="orangicpowderTsp" aria-label="tsp of Monk Fruit Powder" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);orangicpowderConvPkt();" id="orangicpowderPkt" name="orangicpowderPkt" aria-label="packets of Monk Fruit Powder" type="text" value="00.00"></td>
                                 <td><span class="minus-line"></span></td>
                                 <td><span class="minus-line"></span></td>
                               </tr>
                               <tr>
-                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calcc-12.png"></div><h6>Stevia Liquid Squeezable</h6></div></td>
+                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calc-5.png" alt=""></div><h6>Monk Fruit Liquid Squeezable</h6></div></td>
                                 <td><span class="minus-line"></span></td>
                                 <td><span class="minus-line"></span></td>
                                 <td><span class="minus-line"></span></td>
                                 <td><span class="minus-line"></span></td>
-                                <td><input onkeyUp="checnum(this);orangicliquidConvDrops()" id="organicLiquidDrops2" name="organicLiquidDrops2" aria-label="drops of Organic Monk Fruit Liquid" type="text" value="00.00"></td>
-                                <td><input onkeyUp="checnum(this);orangicliquidConvTsp()" id="orangicliquidTsp2" name="orangicliquidTsp2" aria-label="tsp of Organic Monk Fruit Liquid" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);orangicliquidConvDrops()" id="organicLiquidDrops" name="organicLiquidDrops" aria-label="drops of Monk Fruit Liquid Squeezable" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);orangicliquidConvTsp()" id="orangicliquidTsp" name="orangicliquidTsp" aria-label="tsp of Monk Fruit Liquid Squeezable" type="text" value="00.00"></td>
+                              </tr>
+                              <tr>
+                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calc-11.png" alt=""></div><h6>All-Purpose Sweeteners</h6></div></td>
+                                <td><input onkeyUp="checnum(this);btsConvCups();" id="btsCups" name="btsCups" aria-label="cups of All-Purpose Sweeteners" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);btsConvTbsp();" id="btsTbsp" name="btsTbsp" aria-label="tbsp of All-Purpose Sweeteners" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);btsConvTsp();" id="btsTsp" name="btsTsp" aria-label="tsp of All-Purpose Sweeteners" type="text" value="00.00"></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                              </tr>
+                              <tr>
+                                <td><div class="collections-info"><div class="product-image"><img src="https://cdn.shopify.com/s/files/1/0094/8361/6316/files/calcc-12.png" alt=""></div><h6>Stevia Liquid Squeezable</h6></div></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><span class="minus-line"></span></td>
+                                <td><input onkeyUp="checnum(this);orangicliquidConvDrops()" id="organicLiquidDrops2" name="organicLiquidDrops2" aria-label="drops of Stevia Liquid Squeezable" type="text" value="00.00"></td>
+                                <td><input onkeyUp="checnum(this);orangicliquidConvTsp()" id="orangicliquidTsp2" name="orangicliquidTsp2" aria-label="tsp of Stevia Liquid Squeezable" type="text" value="00.00"></td>
                               </tr>
                             </tbody>
                           </table>	

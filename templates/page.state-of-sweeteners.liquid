@@ -84,6 +84,7 @@
 #ss-report .ss-close { background: var(--ss-mustard); color: var(--ss-forest); }
 #ss-report .ss-close .ss-btn { background: var(--ss-forest); color: #e0f2b7; }
 #ss-report .ss-close .ss-btn:hover { background: #2f4430; }
+#ss-report .ss-close .ss-btn:focus-visible { outline-color: var(--ss-forest); }
 #ss-report .ss-sources .ss-eyebrow { margin-bottom: 10px; }
 #ss-report .ss-sources p.ss-list { font-size: 14px; line-height: 1.6; opacity: 0.8; max-width: 70ch; }
 #ss-report .ss-tbd { background: var(--ss-mustard); color: var(--ss-forest); padding: 0 6px; border-radius: 3px; }
@@ -100,7 +101,7 @@
 @media (max-width: 380px) { #ss-report .ss-years { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
-<main id="ss-report">
+<div id="ss-report">
 
   <header class="ss-band ss-dark">
     <p class="ss-eyebrow">A SweetLeaf&reg; Report &middot; November 2026</p>
@@ -247,4 +248,4 @@
     <p class="ss-list">SweetLeaf Sweetener Check-In (online survey of 304 stevia users, Sept 9&ndash;18, 2026; directional, not nationally representative) &middot; SPINS &middot; Circana &middot; Fact.MR &middot; Coherent Market Insights &middot; U.S. FDA &middot; WHO/IARC &middot; JECFA &middot; Franco v. Chobani (7th Cir. 2026) &middot; Cargill &middot; DSM &middot; Ingredion/PureCircle &middot; Advances in Nutrition &middot; Journal of Nutrition &middot; Stanford Medicine</p>
   </footer>
 
-</main>
+</div>

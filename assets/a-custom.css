@@ -853,5 +853,24 @@ details[id*="-reviews"] > summary.accordion__title .accordion__title-text {
   min-width: 72px; /* or 80px */
 }
 
+/* Ticker: stop scrolling for keyboard focus and reduced-motion users */
+.announcement__bar-outer:focus-within .ticker--animated,
+ticker-bar:focus-within .ticker--animated {
+  animation-play-state: paused !important;
+}
 
-  
+@media (prefers-reduced-motion: reduce) {
+  .ticker--animated {
+    animation-play-state: paused !important;
+  }
+}
+
+body.is-focused .announcement__slider.flickity-enabled:focus {
+  outline: 5px auto var(--accent);
+  outline-offset: -5px;
+}
+
+body.is-focused .radio__button input:focus + label {
+  outline: 5px auto var(--accent);
+  outline-offset: 2px;
+}

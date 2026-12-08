@@ -118,7 +118,7 @@
       {%- assign cart_qty = cart | item_count_for_variant: current_variant.id -%}
       {% # theme-check-enable %}
       <label class="form__label label-hidden" for="Quantity-{{ section_id }}" data-quantity-label>
-        {{ 'products.product.quantity' | t }}
+        {{ 'products.product.quantity.label' | t }}
         <span class="quantity__rules-cart{% if cart_qty == 0 %} hidden{% endif %}">
           <span
             >(
@@ -181,7 +181,7 @@
             >
             <button class="quantity__button quantity__plus" name="plus" type="button">
               <span class="visually-hidden">
-                {{ 'cart.general.increase_quantity_label' | t }} - {{ product.title | strip_html }}">
+                {{- 'products.product.quantity.increase' | t: product: product.title | escape -}}
               </span>
               {%- render 'icon-plus' -%}
             </button>
@@ -416,7 +416,7 @@
                 <span class="btn__added">&nbsp;</span>
 
                 <span class="btn__loader">
-                  <svg height="18" width="18" class=" svg-loader">
+                  <svg height="18" width="18" class=" svg-loader" aria-hidden="true" focusable="false">
                     <circle r="7" cx="9" cy="9" />
                     <circle stroke-dasharray="87.96459430051421 87.96459430051421" r="7" cx="9" cy="9" />
                   </svg>

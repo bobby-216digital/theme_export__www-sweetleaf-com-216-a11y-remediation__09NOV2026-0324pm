@@ -73,7 +73,7 @@
     <a
       class="{{ hero_class }} frame__item"
       href="{{ image_link }}"
-      aria-label="{{ block.settings.title | default: default_slide_label | escape }}"
+      aria-label="{{ block.settings.title | default: default_slide_label | replace: '<br', ' <br' | strip_html | strip_newlines | strip | escape }}"
     >
   {%- else -%}
     <div class="{{ hero_class }} frame__item">

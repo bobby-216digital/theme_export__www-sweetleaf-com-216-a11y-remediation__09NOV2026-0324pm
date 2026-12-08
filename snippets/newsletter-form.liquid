@@ -82,7 +82,7 @@
 {%- endif -%}
 
 {%- capture submit_button -%}
-  <button type="submit" class="{{ button_class }}" name="commit" id="{{ button_id }}">
+  <button type="submit" class="{{ button_class }}" name="commit" id="{{ button_id }}" aria-label="{{ button_text | strip_html | escape }}">
     <span>{{ button_text }}</span>
 
     {%- if block.settings.show_arrow or small_newsletter -%}

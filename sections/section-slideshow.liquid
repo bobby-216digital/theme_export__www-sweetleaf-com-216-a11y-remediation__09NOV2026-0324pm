@@ -155,7 +155,7 @@
               <a
                 class="hero__image frame__item"
                 href="{{ image_link }}"
-                aria-label="{{ block.settings.title | default: default_slide_label | escape }}"
+                aria-label="{{ block.settings.title | default: default_slide_label | replace: '<br', ' <br' | strip_html | strip_newlines | strip | escape }}"
               >
             {%- else -%}
               <div class="hero__image frame__item">

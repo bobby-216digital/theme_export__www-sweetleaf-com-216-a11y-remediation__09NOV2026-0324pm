@@ -604,7 +604,8 @@
       <a
         class="product-link"
         href="{{ product_url }}"
-        aria-label="{{ product.title | strip_html | escape }}"
+        tabindex="-1"
+        aria-hidden="true"
         data-product-link="{{ product_url }}"
       >
         {%- if product.media.size > 0 -%}

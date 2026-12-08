@@ -15,9 +15,10 @@
           <label for="customer_email">{{ 'customer.login.email' | t }}</label>
           <input type="email" value="" name="customer[email]" id="customer_email"
             class="{% if form.errors contains 'email' %}input-error{% endif %}"
+            {% if form.errors contains 'email' %}aria-invalid="true"{% endif %}
             placeholder="{{ 'customer.login.email' | t }}"
             spellcheck="false"
-            autocomplete="off"
+            autocomplete="email"
             autocapitalize="off"
             autofocus>
         </div>
@@ -26,8 +27,9 @@
           <div class="form-field">
             <label for="customer_password">{{ 'customer.login.password' | t }}</label>
 
-            <input type="password" value="" name="customer[password]" id="customer_password"
+            <input type="password" value="" name="customer[password]" id="customer_password" autocomplete="current-password"
               class="{% if form.errors contains 'password' %}input-error{% endif %}"
+              {% if form.errors contains 'password' %}aria-invalid="true"{% endif %}
               placeholder="{{ 'customer.login.password' | t }}">
 
             <div class="forgot-password">
@@ -65,8 +67,8 @@
         </div>
 
         <div class="form-field">
-          <label for="email">{{ 'customer.login.email' | t }}</label>
-          <input type="email" value="" size="30" name="email" id="recover-email" class="large">
+          <label for="recover-email">{{ 'customer.login.email' | t }}</label>
+          <input type="email" value="" size="30" name="email" id="recover-email" class="large" autocomplete="email">
         </div>
 
         <div class="form-field action-bottom">

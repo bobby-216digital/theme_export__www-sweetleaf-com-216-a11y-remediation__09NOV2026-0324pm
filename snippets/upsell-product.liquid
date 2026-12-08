@@ -230,7 +230,7 @@
                         <span class="btn__text">{{ upsell_button_text }}</span>
 
                         <span class="btn__loader">
-                          <svg height="18" width="18" class="svg-loader">
+                          <svg height="18" width="18" class="svg-loader" aria-hidden="true" focusable="false">
                             <circle r="7" cx="9" cy="9" />
                             <circle stroke-dasharray="87.96459430051421 87.96459430051421" r="7" cx="9" cy="9" />
                           </svg>
@@ -252,7 +252,7 @@
                       <span class="btn__text">{{ upsell_button_text }}</span>
 
                       <span class="btn__loader">
-                        <svg height="18" width="18" class="svg-loader">
+                        <svg height="18" width="18" class="svg-loader" aria-hidden="true" focusable="false">
                           <circle r="7" cx="9" cy="9" />
                           <circle stroke-dasharray="87.96459430051421 87.96459430051421" r="7" cx="9" cy="9" />
                         </svg>
@@ -269,7 +269,7 @@
       </div>
 
       {%- unless upsell_product.has_only_default_variant -%}
-        {%- render 'product-quick-add-modal-template', product_id: upsell_product.id, unique: unique -%}
+        {%- render 'product-quick-add-modal-template', product_id: upsell_product.id, product_title: upsell_product.title, unique: unique -%}
       {%- endunless -%}
     </div>
   </quick-add-product>
