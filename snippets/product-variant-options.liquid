@@ -61,7 +61,7 @@
   {%- if picker_type == 'swatch' -%}
     {%- capture help_text -%}
       <span class="visually-hidden">{{ value | escape }}</span>
-      {{ label_unavailable }}
+      {%- if option_disabled -%}{{ label_unavailable }}{%- endif -%}
     {%- endcapture -%}
     {% render 'swatch-input', id: input_id, name: input_name, value: value, swatch: value.swatch, product_form_id: product_form_id, checked: value.selected, visually_disabled: option_disabled, help_text: help_text, additional_props: input_dataset %}
   {%- elsif picker_type == 'button' -%}
@@ -118,7 +118,7 @@
         {%- endif -%}
 
         <span class="option-title">{{ value }}</span>
-        <span>{{ label_unavailable }}</span>
+        <span>{%- if option_disabled -%}{{ label_unavailable }}{%- endif -%}</span>
       </label>
     </span>
   {%- elsif picker_type == 'dropdown' -%}

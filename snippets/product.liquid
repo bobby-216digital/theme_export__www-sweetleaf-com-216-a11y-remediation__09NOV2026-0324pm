@@ -230,16 +230,21 @@
               <product-thumbs class="product__thumbs">
                 <div class="product__thumbs__holder" data-thumbs-slider>
                   {%- for media in product.media -%}
+                    {%- liquid
+                      assign thumb_alt = 'general.accessibility.slide_image' | t | prepend: ' - ' | prepend: product.title | append: ' ' | append: forloop.index
+                      assign thumb_alt = media.alt | default: thumb_alt | strip_html | escape
+                    -%}
                     <div class="product__thumb{% if media == featured_media %} is-active{% endif %}" data-thumb-item>
                       <a
                         class="product__thumb__link"
                         href="{{ media.preview_image.src | image_url }}"
+                        aria-label="{{ thumb_alt }}"
                         aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
                         data-media-id="{{ section.id }}-{{ media.id }}"
                         data-thumb-link
                       >
                         {%- liquid
-                          render 'image', image: media.preview_image, width: 150, height: 150, sizes: '75px', widths: '75, 100, 150, 225, 300', aspect_ratio: 1
+                          render 'image', image: media.preview_image, width: 150, height: 150, sizes: '75px', widths: '75, 100, 150, 225, 300', aspect_ratio: 1, alt: ''
 
                           if media.media_type == 'video' or media.media_type == 'external_video'
                             render 'icon-media-video'

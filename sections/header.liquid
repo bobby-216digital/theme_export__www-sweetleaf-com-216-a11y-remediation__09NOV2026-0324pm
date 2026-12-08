@@ -204,7 +204,7 @@
     {%- assign has_transparent_logo = true -%}
   {%- endif -%}
   <div class="header__logo{% if logo %} header__logo--image{% endif %}{% if has_transparent_logo %} header__logo--has-transparent{% endif %}">
-    <a class="header__logo__link" href="{{ routes.root_url }}" data-logo-link>
+    <a class="header__logo__link" href="{{ routes.root_url }}" data-logo-link{% if logo != blank %} aria-label="{{ logo.alt | default: shop.name | strip_html | escape }}"{% endif %}>
       {%- if logo != blank -%}
         {%- liquid
           assign alt = logo.alt | default: shop.name | strip_html | escape
@@ -318,7 +318,7 @@
       <button class="header__mobile__hamburger{% if show_icons == false %} navlink navlink--toplevel{% endif %}{% if settings.type_nav_caps %} caps{% endif %}"
         data-drawer-toggle="hamburger"
         aria-label="{{ 'general.accessibility.show_menu' | t }}"
-        aria-haspopup="true"
+        aria-haspopup="dialog"
         aria-expanded="false"
         aria-controls="header-menu">
 

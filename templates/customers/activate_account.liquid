@@ -9,12 +9,12 @@
       	{% form 'activate_customer_password' %}
         {{ form.errors | default_errors }}
         <div class="form-field">
-            <label class="large" for="password">{{ 'customer.activate_account.password' | t }}</label>
-            <input type="password" value="" name="customer[password]" id="customer_password" class="large password" size="16" placeholder="{{ 'customer.activate_account.password' | t }}">
+            <label class="large" for="customer_password">{{ 'customer.activate_account.password' | t }}</label>
+            <input type="password" value="" name="customer[password]" id="customer_password" autocomplete="new-password" class="large password" size="16" placeholder="{{ 'customer.activate_account.password' | t }}">
         </div>
         <div class="form-field">
-            <label class="large" for="password_confirmation">{{ 'customer.activate_account.password_confirm' | t }}</label>
-            <input type="password" value="" name="customer[password_confirmation]" id="customer_password_confirmation" class="large password" size="16" placeholder="{{ 'customer.activate_account.password_confirm' | t }}">
+            <label class="large" for="customer_password_confirmation">{{ 'customer.activate_account.password_confirm' | t }}</label>
+            <input type="password" value="" name="customer[password_confirmation]" id="customer_password_confirmation" autocomplete="new-password" class="large password" size="16" placeholder="{{ 'customer.activate_account.password_confirm' | t }}">
         </div>
         <div class="form-field action-bottom center">
             <button class="btn btn--primary btn--solid" type="submit">

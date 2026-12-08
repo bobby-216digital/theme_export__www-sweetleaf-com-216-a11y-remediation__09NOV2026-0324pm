@@ -145,34 +145,46 @@
           <source media="(min-width: 750px)" sizes="{{ sizes }}" srcset="{{ srcset_desktop }}">
           <source media="(max-width: 749px)" sizes="{{ sizes }}" srcset="{{ srcset_mobile }}">
 
-          {{
-            image
-            | image_url: width: image.width
-            | image_tag:
-              loading: loading,
-              fetchpriority: fetchpriority,
-              alt: alt,
-              sizes: sizes,
-              srcset: srcset_mobile,
-              class: 'is-loading',
-              style: 'object-position: var(--focal-point, center)'
-          }}
+          {%- capture hero_img -%}
+            {{
+              image
+              | image_url: width: image.width
+              | image_tag:
+                loading: loading,
+                fetchpriority: fetchpriority,
+                alt: alt,
+                sizes: sizes,
+                srcset: srcset_mobile,
+                class: 'is-loading',
+                style: 'object-position: var(--focal-point, center)'
+            }}
+          {%- endcapture -%}
+          {%- unless hero_img contains ' alt=' -%}
+            {%- assign hero_img = hero_img | replace_first: '<img ', '<img alt="" ' -%}
+          {%- endunless -%}
+          {{ hero_img }}
         </picture>
       {%- elsif image contains 'blank.svg' or image == blank -%}
-        <img src="{{ 'blank.svg' | asset_url }}" loading="lazy" class="is-loading">
+        <img src="{{ 'blank.svg' | asset_url }}" alt="" loading="lazy" class="is-loading">
       {%- else -%}
-        {{
-          image
-          | image_url: width: width
-          | image_tag:
-            loading: loading,
-            srcset: srcset,
-            sizes: sizes,
-            alt: alt,
-            fetchpriority: fetchpriority,
-            preload: preload,
-            class: 'is-loading'
-        }}
+        {%- capture hero_img -%}
+          {{
+            image
+            | image_url: width: width
+            | image_tag:
+              loading: loading,
+              srcset: srcset,
+              sizes: sizes,
+              alt: alt,
+              fetchpriority: fetchpriority,
+              preload: preload,
+              class: 'is-loading'
+          }}
+        {%- endcapture -%}
+        {%- unless hero_img contains ' alt=' -%}
+          {%- assign hero_img = hero_img | replace_first: '<img ', '<img alt="" ' -%}
+        {%- endunless -%}
+        {{ hero_img }}
       {%- endif -%}
     </div>
   </div>

@@ -12,22 +12,22 @@
 
         <div class="form-field">
           <label for="first_name">{{ 'customer.register.first_name' | t }}</label>
-          <input type="text" value="{{ form.first_name }}" name="customer[first_name]" id="first_name" class="large" size="30" placeholder="{{ 'customer.register.first_name' | t }}">
+          <input type="text" value="{{ form.first_name }}" name="customer[first_name]" id="first_name" autocomplete="given-name" class="large" size="30" placeholder="{{ 'customer.register.first_name' | t }}">
         </div>
 
         <div class="form-field">
           <label for="last_name">{{ 'customer.register.last_name' | t }}</label>
-          <input type="text" value="{{ form.last_name }}" name="customer[last_name]" id="last_name" class="large{% if form.errors contains 'last_name' %} error{% endif %}" placeholder="{{ 'customer.register.last_name' | t }}">
+          <input type="text" value="{{ form.last_name }}" name="customer[last_name]" id="last_name" autocomplete="family-name" class="large{% if form.errors contains 'last_name' %} error{% endif %}" placeholder="{{ 'customer.register.last_name' | t }}">
         </div>
 
         <div class="form-field">
           <label for="email">{{ 'customer.register.email' | t }}</label>
-          <input type="email" value="{{ form.email }}" name="customer[email]" id="email" class="large{% if form.errors contains 'email' %} error{% endif %}" placeholder="{{ 'customer.register.email' | t }}">
+          <input type="email" value="{{ form.email }}" name="customer[email]" id="email" autocomplete="email" class="large{% if form.errors contains 'email' %} error{% endif %}" placeholder="{{ 'customer.register.email' | t }}">
         </div>
 
         <div class="form-field">
           <label for="password">{{ 'customer.register.password' | t }}</label>
-          <input type="password" value="" name="customer[password]" id="password" class="large password{% if form.errors contains 'password' %} error{% endif %}" placeholder="{{ 'customer.register.password' | t }}">
+          <input type="password" value="" name="customer[password]" id="password" autocomplete="new-password" class="large password{% if form.errors contains 'password' %} error{% endif %}" placeholder="{{ 'customer.register.password' | t }}">
         </div>
 
         <div class="form-field action-bottom">

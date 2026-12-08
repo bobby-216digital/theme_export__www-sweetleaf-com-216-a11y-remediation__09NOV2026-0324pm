@@ -223,7 +223,10 @@
         </collection-filters-form>
       {%- endif -%}
 
+      <p class="visually-hidden" role="status" data-filter-status></p>
+
       <div class="grid-outer" data-products-grid>
+        <p hidden data-filter-results-text>{{ 'general.products_with_count' | t: count: collection.products_count }}</p>
         <{{ items_container_tag }}
           class="grid"
           {% if enable_infinity_scroll %}
@@ -309,7 +312,7 @@
             {%- if paginate.next -%}
               <div class="pagination__loading">
                 <span class="btn__loader">
-                  <svg height="18" width="18" class="svg-loader">
+                  <svg height="18" width="18" class="svg-loader" aria-hidden="true" focusable="false">
                     <circle r="7" cx="9" cy="9" />
                     <circle stroke-dasharray="87.96459430051421 87.96459430051421" r="7" cx="9" cy="9" />
                   </svg>

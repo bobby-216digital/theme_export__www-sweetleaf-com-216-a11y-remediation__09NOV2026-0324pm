@@ -3,10 +3,18 @@
 
   Accepts:
   - product_id: {String} Product ID (required)
+  - product_title: {String} Product title, used to name the dialog (optional)
 
   Usage:
   {% render 'product-quick-add-modal-template', product_id: product.id %}
 {% endcomment %}
+
+{%- liquid
+  assign dialog_label = 'products.general.quick_add' | t
+  if product_title != blank
+    assign dialog_label = product_title
+  endif
+-%}
 
 <template data-quick-add-modal-template>
   <dialog
@@ -16,11 +24,8 @@
     inert
     data-quick-add-modal
     data-scroll-lock-required
+    aria-label="{{ dialog_label | strip_html | escape }}"
   >
-    <form method="dialog">
-      <button class="visually-hidden" aria-label="{{ 'general.accessibility.close' | t }}"></button>
-    </form>
-
     <div
       class="drawer__inner product-quick-add__content"
       data-scroll-lock-scrollable

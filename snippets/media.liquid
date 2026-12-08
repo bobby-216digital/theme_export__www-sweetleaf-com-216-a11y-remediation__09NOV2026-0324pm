@@ -65,9 +65,9 @@
 
   {%- if media.media_type == 'image' -%}
     <div class="product__photo"
-      tabindex="0"
       style="--aspect-ratio: {{ media_aspect_ratio }}"
       {% if section.settings.enable_zoom %}
+        tabindex="0"
         data-zoom-image
         data-image-src="{{ media | image_url: width: 3000 }}"
         data-image-width="{{ media.width }}"

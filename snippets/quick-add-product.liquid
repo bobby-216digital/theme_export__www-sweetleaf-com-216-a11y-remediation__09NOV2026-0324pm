@@ -38,6 +38,11 @@
     assign preorder_value = 'products.product.pre_order' | t | strip_html | escape
   endif
 
+  assign quick_add_label = 'products.product.add_to_cart' | t | append: ': ' | append: product.title | strip_html | escape
+  if preorder
+    assign quick_add_label = 'products.product.pre_order' | t | append: ': ' | append: product.title | strip_html | escape
+  endif
+
   assign one_variant = false
   if product.variants.size == 1
     assign one_variant = true
@@ -74,11 +79,11 @@
         type="submit"
         name="add"
         form="{{ product_form_id }}"
-        aria-label="{{ 'products.product.add_to_cart' | t }}"
+        aria-label="{{ quick_add_label }}"
         data-add-to-cart
       {% else %}
         type="button"
-        aria-label="{{ 'products.general.quick_add' | t }}"
+        aria-label="{{ quick_add_label }}"
         data-quick-add-btn
         data-quick-add-modal-handle="{{ product.handle }}"
       {% endif %}
@@ -96,7 +101,7 @@
       </span>
       <span class="btn__added">&nbsp;</span>
       <span class="btn__loader">
-        <svg height="18" width="18" class="svg-loader">
+        <svg height="18" width="18" class="svg-loader" aria-hidden="true" focusable="false">
           <circle r="7" cx="9" cy="9" />
           <circle stroke-dasharray="87.96459430051421 87.96459430051421" r="7" cx="9" cy="9" />
         </svg>
@@ -105,7 +110,7 @@
     </button>
 
     {%- unless product.has_only_default_variant -%}
-      {%- render 'product-quick-add-modal-template', product_id: product.id, unique: unique -%}
+      {%- render 'product-quick-add-modal-template', product_id: product.id, product_title: product.title, unique: unique -%}
     {%- endunless -%}
   </div>
 </quick-add-product>

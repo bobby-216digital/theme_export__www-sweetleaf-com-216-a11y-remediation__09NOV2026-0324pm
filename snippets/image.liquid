@@ -109,18 +109,24 @@
 
 <figure class="{{ wrapper_classes }}" {{ wrapper_attributes }}>
   {%- if image -%}
-    {{ image | image_url: width: width, height: height | image_tag:
-      loading: loading,
-      srcset: srcset,
-      sizes: sizes,
-      alt: alt,
-      fetchpriority: fetchpriority,
-      preload: preload,
-      class: img_class
-    }}
+    {%- capture img_tag -%}
+      {{ image | image_url: width: width, height: height | image_tag:
+        loading: loading,
+        srcset: srcset,
+        sizes: sizes,
+        alt: alt,
+        fetchpriority: fetchpriority,
+        preload: preload,
+        class: img_class
+      }}
+    {%- endcapture -%}
+    {%- unless img_tag contains ' alt=' -%}
+      {%- assign img_tag = img_tag | replace_first: '<img ', '<img alt="" ' -%}
+    {%- endunless -%}
+    {{ img_tag }}
   {%- elsif placeholder != blank -%}
     {{ placeholder | placeholder_svg_tag: 'svg-placeholder' }}
   {%- else -%}
-    <img src="{{ 'blank.svg' | asset_url }}" loading="lazy" class="{{ img_class }}">
+    <img src="{{ 'blank.svg' | asset_url }}" alt="" loading="lazy" class="{{ img_class }}">
   {%- endif -%}
 </figure>

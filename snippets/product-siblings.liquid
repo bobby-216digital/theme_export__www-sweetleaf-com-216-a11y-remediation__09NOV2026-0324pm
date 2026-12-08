@@ -47,8 +47,9 @@
 
     {%- if sibs_collection -%}
       <fieldset>
+        <legend class="visually-hidden">{{ 'general.siblings.label' | t }}</legend>
         <div class="radio__fieldset radio__fieldset--swatches">
-          <legend class="radio__legend">
+          <div class="radio__legend">
             <span class="radio__legend__label">
               <span class="radio__legend__option-name {{ option_font_size }}">
                 {{- 'general.siblings.label' | t -}}
@@ -79,7 +80,7 @@
                 </div>
               {%- endif -%}
             </span>
-          </legend>
+          </div>
 
           <div class="radio__buttons">
             {%- for sib_product in sibs_collection limit: 50 -%}
@@ -128,6 +129,7 @@
                       <a
                         href="{{ sib_product.url }}"
                         class="sibling__link{{ modifier_class }}"
+                        {% if sib_product.handle == product.handle %}aria-current="page"{% endif %}
                         data-quick-add-btn
                         data-swap-url="{{ sib_product.url }}"
                         data-swap-target="{{ section.id }}--{{ sib_product.handle }}"
@@ -135,16 +137,16 @@
                         data-quick-add-modal-handle="{{ sib_product.handle }}"
                       >
                         {{ swatch_image }}
-                        <span class="visually-hidden">{{ swatch_color }}</span>
+                        <span class="visually-hidden">{{ sib_color | default: sib_product.title | strip_html | escape }}</span>
                       </a>
 
-                      {%- render 'product-quick-add-modal-template', product_id: sib_product.id, unique: unique -%}
+                      {%- render 'product-quick-add-modal-template', product_id: sib_product.id, product_title: sib_product.title, unique: unique -%}
                     </div>
                   </quick-add-product>
                 {%- else -%}
-                  <a href="{{ sib_product.url }}" class="sibling__link{{ modifier_class }}">
+                  <a href="{{ sib_product.url }}" class="sibling__link{{ modifier_class }}"{% if sib_product.handle == product.handle %} aria-current="page"{% endif %}>
                     {{ swatch_image }}
-                    <span class="visually-hidden">{{ swatch_color }}</span>
+                    <span class="visually-hidden">{{ sib_color | default: sib_product.title | strip_html | escape }}</span>
                   </a>
                 {%- endif -%}
               </tooltip-component>
